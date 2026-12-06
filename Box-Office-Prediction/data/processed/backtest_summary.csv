@@ -1,0 +1,26 @@
+set,scorer,brier,contracts,events,note
+"opening, sequels only",market (Fri 00:00 UTC price),0.09406781572769954,213,40,
+"opening, sequels only","market, normalized to sum 1",0.09359421005645169,213,40,
+"opening, sequels only",opening_model,0.1918436868866398,213,40,
+"opening, sequels only",sequel_ratio,0.20882821966560153,213,40,
+opening,market (Fri 00:00 UTC price),0.08503942217898833,771,146,
+opening,"market, normalized to sum 1",0.08368698603235032,771,146,
+opening,"market recalibrated (logistic, earlier events)",0.08312469305325798,771,146,
+opening,opening_model,0.1699572361644601,771,146,
+opening,"stack: market + opening_model (logistic, earlier events)",0.08252741502332185,771,146,
+opening,blend: opening_model + market,0.0876492065597033,771,146,"weights by year 2024:0.50, 2025:0.00, 2026:0.00"
+opening,opening_v0_first_try,0.18672512735243346,771,146,
+opening,"stack: market + opening_v0_first_try (logistic, earlier events)",0.08377452351832157,771,146,
+opening,blend: opening_v0_first_try + market,0.08795621602622505,771,146,"weights by year 2024:0.50, 2025:0.00, 2026:0.00"
+later weekends,market (Fri 00:00 UTC price),0.11061838276231266,467,91,
+later weekends,"market, normalized to sum 1",0.10702282337094143,467,91,
+later weekends,"market recalibrated (logistic, earlier events)",0.1072598733919162,467,91,
+later weekends,drop_model,0.15803974356752037,467,91,
+later weekends,"stack: market + drop_model (logistic, earlier events)",0.10798772055791585,467,91,
+later weekends,blend: drop_model + market,0.11135002547633954,467,91,"weights by year 2025:0.50, 2026:0.00"
+later weekends,drop_team_regression,0.1850640992338181,467,91,
+later weekends,"stack: market + drop_team_regression (logistic, earlier events)",0.10654728592759709,467,91,
+later weekends,blend: drop_team_regression + market,0.11093923106763465,467,91,"weights by year 2025:0.50, 2026:0.00"
+later weekends,drop_team_average,0.17901058970659361,467,91,
+later weekends,"stack: market + drop_team_average (logistic, earlier events)",0.10823013996758613,467,91,
+later weekends,blend: drop_team_average + market,0.11101077991370424,467,91,"weights by year 2025:0.50, 2026:0.00"

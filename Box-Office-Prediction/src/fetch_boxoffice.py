@@ -175,3 +175,39 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def daily_rows(rid):
+    """Daily domestic grosses from a (cached) release page.
+    Calendar date = first date in the release-date text + (Day - 1), where Day
+    is BOM's 'days in release' counter."""
+    from io import StringIO
+    s = soup(f"/release/{rid}/", "bom/releases")
+    if not s or not s.find("table"):
+        return []
+    t = pd.read_html(StringIO(str(s.find("table"))))[0]
+    if "Day" not in t or "Daily" not in t:
+        return []
+    rd = s.select("div.mojo-summary-values > div")
+    txt = next((d.get_text(" ", strip=True) for d in rd if d.get_text().strip().startswith("Release Date")), "")
+    m = re.search(r"(\w{3} \d{1,2}, \d{4})", txt)
+    if not m:
+        return []
+    start = datetime.strptime(m.group(1), "%b %d, %Y")
+    out = []
+    for r in t.itertuples():
+        day = integer(str(r.Day))
+        if day is None:
+            continue
+        out.append({"release_id": rid, "date": (start + pd.Timedelta(days=day - 1)).date(),
+                    "dow": str(r.Date)[:3], "day_in_release": day, "daily_gross": money(str(r.Daily)),
+                    "theaters": integer(str(r.Theaters)), "estimated": str(r.Estimated) == "True"})
+    return out
+
+
+def build_daily():
+    rel = pd.read_csv(PROCESSED / "bom_releases.csv")
+    rows = [x for rid in rel.release_id for x in daily_rows(rid)]
+    d = pd.DataFrame(rows)
+    d.to_csv(PROCESSED / "bom_daily.csv", index=False)
+    return d
