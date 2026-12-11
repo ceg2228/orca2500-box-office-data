@@ -5,8 +5,13 @@ Box Office Mojo film, we:
   1. train the model ONLY on films / weekends that ended at least 7 days before
      this event's weekend (rolling origin: no look-ahead),
   2. turn the prediction into a probability for each bracket,
-  3. compare with the market's YES price at Friday 00:00 UTC (pm_markets.csv,
-     column p_fri0000utc) and with the actual Polymarket resolution.
+  3. compare with the market's YES price at Friday 00:00 UTC of the weekend
+     (pm_snapshots.csv, column p_snapshot, from market_snapshot.py) and with the
+     actual Polymarket resolution.
+
+Since the leakage audit (Dec 2026), run() defaults to the corrected settings:
+strict track-record features and the Friday 00:00 UTC market price. run(...,
+pre_audit=True) reproduces the earlier numbers for the before/after table.
 
 Score = Brier score per bracket contract (mean of (p - outcome)^2), the same
 metric as exploratory section 6. Blend = w * model + (1 - w) * market, with w
@@ -56,27 +61,35 @@ def drop_models():
     }
 
 
-def contracts_for(event_id, mk):
-    c = mk[(mk.event_id == event_id) & mk.p_fri0000utc.notna() & mk.resolved_yes.notna()]
+def contracts_for(event_id, mk, price_col):
+    c = mk[(mk.event_id == event_id) & mk[price_col].notna() & mk.resolved_yes.notna()]
     return c[~(c.low_m.isna() & c.high_m.isna())]
 
 
-def run():
-    films = pd.read_csv(PROCESSED / "films.csv")
-    F = features(films, load_history(ROOT))
+def run(pre_audit=False):
+    """pre_audit=True: old track-record rule and old market snapshot (endDate - 2.5 days)."""
+    if pre_audit:
+        from build_dataset import build, load_inputs
+        films = build(*load_inputs(), pre_audit=True)
+    else:
+        films = pd.read_csv(PROCESSED / "films.csv")
+    F = features(films, load_history(ROOT), strict=not pre_audit)
     F["release_date"] = pd.to_datetime(F.release_date)
     daily_path = PROCESSED / "bom_daily.csv"
     daily = pd.read_csv(daily_path) if daily_path.exists() else None
     P = weekend_pairs(pd.read_csv(PROCESSED / "bom_weekends.csv"), F, daily)
     matched = pd.read_csv(PROCESSED / "pm_bom_matched.csv")
     mk = pd.read_csv(PROCESSED / "pm_markets.csv")
+    snap = pd.read_csv(PROCESSED / "pm_snapshots.csv")[["market_id", "p_snapshot"]]
+    mk = mk.merge(snap, on="market_id", how="left")
+    price_col = "p_fri0000utc" if pre_audit else "p_snapshot"
     matched = matched[matched.status.isin(["agree", "DISAGREE"]) & (matched.weekend_days == 3)]
 
     train_open = F[~F.is_rerelease & F.log_open.notna()]
     train_pairs = P[(P.prev_theaters >= 1000) & ~P.is_rerelease.astype('boolean').fillna(False).astype(bool)]
     rows, skipped = [], []
     for ev in matched.itertuples():
-        con = contracts_for(ev.event_id, mk)
+        con = contracts_for(ev.event_id, mk, price_col)
         if con.empty:
             skipped.append((ev.film, ev.weekend_kind, "no market price at Friday 00:00 UTC"))
             continue
@@ -117,7 +130,7 @@ def run():
             r = {"event_id": ev.event_id, "film": ev.film, "weekend_kind": ev.weekend_kind,
                  "event_date": event_date, "year": event_date.year, "bracket": c.bracket,
                  "low_m": c.low_m, "high_m": c.high_m, "outcome": int(c.resolved_yes),
-                 "p_market": c.p_fri0000utc, "n_train": len(tr)}
+                 "p_market": getattr(c, price_col), "n_train": len(tr)}
             for name, (m, mu, sig, off) in preds.items():
                 r[f"p_{name}"] = bracket_prob(m, mu, sig, c.low_m, c.high_m, offset=off)
                 r[f"mu_{name}_M"] = 10 ** (mu + off) / 1e6
@@ -204,6 +217,9 @@ def summarize(out):
 
 
 if __name__ == "__main__":
+    # pre-audit version, kept only for the before/after comparison (honest_eval.py)
+    old, _ = run(pre_audit=True)
+    old.to_csv(PROCESSED / "backtest_contracts_pre_audit.csv", index=False)
     out, skipped = run()
     out.to_csv(PROCESSED / "backtest_contracts.csv", index=False)
     s = summarize(out)

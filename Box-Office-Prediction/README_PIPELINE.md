@@ -20,17 +20,21 @@ python -c "import sys; sys.path.insert(0,'src'); from fetch_boxoffice import bui
 python src/check_resolution.py     # does BOM gross fall in the bracket Polymarket resolved YES?
 python src/fetch_wiki_views.py     # Wikipedia pageviews around each release
 python src/build_dataset.py        # joins everything (+ team tmdb_movies.csv) into data/processed/films.csv
+python src/market_snapshot.py      # market price at Friday 00:00 UTC of each resolved weekend (fair time)
 
 # 2. models and validation
 python src/dev_eval.py             # model selection on 2023 (kept apart from the Polymarket test)
 python src/backtest.py             # rolling backtest vs Polymarket 2024-2026 (Brier scores)
 python src/significance.py         # paired bootstrap: are the differences bigger than noise?
+python src/leakage_test.py         # proves no feature uses future data (exit code 1 if one does)
+python src/honest_eval.py          # fixed split (train < 2026, test 2026): Brier, log loss, skill, calibration, betting check
 
 # 3. live forecasts for our bets (re-run on the day of each bet)
 python src/forecast_live.py
 ```
 Notebooks (run after the steps above): `exploratory/01_exploratory_analysis.ipynb`,
-`exploratory/02_models_and_backtest.ipynb` (regenerate with the `make_notebook*.py` scripts).
+`exploratory/02_models_and_backtest.ipynb`, `exploratory/03_leakage_audit.ipynb`
+(regenerate with the `make_notebook*.py` scripts).
 
 Team files used: `tmdb_movies.csv` (director, cast, keywords, budget),
 `box_office_mojo_clean.csv` + `movies_merged.csv` (pre-2015 openings for track-record
@@ -52,9 +56,13 @@ Put files in `data/raw/kaggle/`:
   used Box Office Mojo. The Numbers refuses automated downloads (HTTP 403), so the
   scripts use Box Office Mojo and `check_resolution.py` lists every case where the
   two would disagree. Before betting, check the film's page on The Numbers by hand.
-- **Leakage.** For backtests use only information available before the weekend:
-  Polymarket price columns `p_fri0000utc` / `p_minus3d` / `p_minus7d`, pageviews
-  dated before Friday of opening weekend, BOM budget/genre/MPA. Never use
-  `total_gross_to_date` or later weekends as features for an earlier weekend.
+- **Leakage.** For backtests use only information available before the weekend.
+  The market price to compare with is `p_snapshot` in `pm_snapshots.csv` (Friday
+  00:00 UTC of the weekend). **Do not use `p_fri0000utc` in `pm_markets.csv`**: it is
+  "event end - 2.5 days", which for about half the events is Saturday 00:00 UTC,
+  after previews and most of Friday were known (found in the Dec 2026 audit; see
+  `exploratory/03_leakage_audit.ipynb`). Never use `total_gross_to_date` or later
+  weekends as features for an earlier weekend. Run `src/leakage_test.py` after any
+  feature change.
 - **TMDB** attribution: this product uses the TMDB API but is not endorsed or
   certified by TMDB.

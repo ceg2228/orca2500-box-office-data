@@ -1,0 +1,29 @@
+set,b,forecaster,avg_forecast,share_won,contracts,events
+later weekends,"[0.0, 0.05)","market (fair time, normalized)",0.01686568922779163,0.017857142857142856,112,49
+later weekends,"[0.05, 0.15)","market (fair time, normalized)",0.10217212273432061,0.10236220472440945,127,65
+later weekends,"[0.15, 0.3)","market (fair time, normalized)",0.20899258243672106,0.16101694915254236,118,48
+later weekends,"[0.3, 0.5)","market (fair time, normalized)",0.3758080090716099,0.5217391304347826,46,37
+later weekends,"[0.5, 0.7)","market (fair time, normalized)",0.5914076145956226,0.47368421052631576,19,19
+later weekends,"[0.7, 0.85)","market (fair time, normalized)",0.8251013497333956,0.7142857142857143,7,7
+later weekends,"[0.85, 1.0)","market (fair time, normalized)",0.9364950729962215,1.0,13,13
+opening,"[0.0, 0.05)","market (fair time, normalized)",0.01631343384609873,0.0056179775280898875,178,71
+opening,"[0.05, 0.15)","market (fair time, normalized)",0.09949189532045119,0.08433734939759036,166,78
+opening,"[0.15, 0.3)","market (fair time, normalized)",0.2119442354018701,0.18120805369127516,149,70
+opening,"[0.3, 0.5)","market (fair time, normalized)",0.3861662980586133,0.46153846153846156,52,42
+opening,"[0.5, 0.7)","market (fair time, normalized)",0.5880989750456516,0.625,16,16
+opening,"[0.7, 0.85)","market (fair time, normalized)",0.7678223000054142,1.0,11,11
+opening,"[0.85, 1.0)","market (fair time, normalized)",0.9303115256253043,1.0,15,15
+opening,"[0.0, 0.05)",opening_model,0.02701490653526327,0.12804878048780488,164,58
+opening,"[0.05, 0.15)",opening_model,0.08711156025569482,0.1320754716981132,265,90
+opening,"[0.15, 0.3)",opening_model,0.21278691629988536,0.2545454545454545,55,40
+opening,"[0.3, 0.5)",opening_model,0.39511870764380685,0.3548387096774194,31,28
+opening,"[0.5, 0.7)",opening_model,0.5931204505803503,0.24242424242424243,33,33
+opening,"[0.7, 0.85)",opening_model,0.7665027286025213,0.24,25,25
+opening,"[0.85, 1.0)",opening_model,0.9205264315224092,0.5,14,14
+later weekends,"[0.0, 0.05)",drop_model,0.013564155289600815,0.08943089430894309,123,48
+later weekends,"[0.05, 0.15)",drop_model,0.09989665686237127,0.11666666666666667,120,63
+later weekends,"[0.15, 0.3)",drop_model,0.20560653557862132,0.22033898305084745,118,56
+later weekends,"[0.3, 0.5)",drop_model,0.3970481728779933,0.3170731707317073,41,38
+later weekends,"[0.5, 0.7)",drop_model,0.564462958590036,0.6153846153846154,13,13
+later weekends,"[0.7, 0.85)",drop_model,0.7718613367266377,0.4166666666666667,12,12
+later weekends,"[0.85, 1.0)",drop_model,0.9606659089618736,0.5333333333333333,15,15

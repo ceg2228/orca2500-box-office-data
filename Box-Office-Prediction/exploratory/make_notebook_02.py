@@ -14,7 +14,9 @@ md("""
 # Models and backtest against Polymarket
 
 **Goal:** turn data into a probability for every bracket of a Polymarket box-office
-ladder, and check honestly whether it beats the market's own price.
+ladder, and compare it fairly with the market's own price. The market aggregates
+presales, tracking and previews, so we expect it to be better; the point is an
+honest, well-calibrated model, not a winning one (see notebook 03, leakage audit).
 
 Report sections this notebook supports: *4. Method*, *5. Validation on past events*,
 *8. Limitations*. Every number is computed below from files written by
@@ -25,8 +27,10 @@ Report sections this notebook supports: *4. Method*, *5. Validation on past even
   2023, test on 2023 films), never on the Polymarket events.
 - *Backtest*: each Polymarket event (2024-2026) is predicted by a model trained only
   on films / weekends that ended at least 7 days earlier.
-- *Market benchmark*: the YES price at Friday 00:00 UTC, about when Thursday
-  previews start, before any weekend gross is known.
+- *Market benchmark*: the YES price at Friday 00:00 UTC of the weekend (Thursday
+  7pm US Eastern), before Thursday previews or any weekend gross are reported.
+  *Corrected in the leakage audit:* earlier versions read many prices on Saturday
+  00:00 UTC, which made the market look better than it was (notebook 03).
 """)
 
 code("""
@@ -117,15 +121,17 @@ sig[['brier_diff', 'ci_low', 'ci_high', 'share_of_resamples_b_better']] = sig[
 sig
 """)
 md("""
-**What we can and cannot claim**
+**What we can and cannot claim** (numbers after the leakage audit)
 - Normalizing the market's bracket prices to sum to 1 is a reliable improvement
   over the raw price (both sets).
 - Our weekend-to-weekend model beats both of the teammate's models by a clear
   margin.
-- Combining our opening model with the market is better in most resamples, but the
-  interval includes zero: **suggestive, not proven**.
-- Adding the drop model to the market does not help: the market already prices
-  what the model knows.
+- Combining our opening model with the market beats the *raw* price, but not the
+  normalized or recalibrated market: there is **no evidence our model adds
+  information** the market lacks. (Before the audit this looked "suggestive";
+  that came from the leaky Saturday prices.)
+- Adding the drop model to the market makes it slightly *worse* (interval
+  excludes zero): the market already prices what the model knows.
 """)
 
 md("## 4. Calibration: our model vs the market on the same contracts")
@@ -163,10 +169,12 @@ md("""
 - *Our model alone is overconfident*: brackets it rates highly win far less often than
   it says. On its own it must not be used for staking; the stacked forecast
   (market + model, refit on earlier events) is what we use.
-- *The market at high prices*: if favourites (high-priced brackets) win more often
-  than their price, that is a **favourite-longshot bias**, a possible edge (buy the
-  favourite). Check the `contracts` column before trusting a bin: bins with few
-  contracts and few events are noise.
+- *The market is roughly calibrated at the fair time.* Brackets priced 70c and up
+  won more often than their price in openings, but those bins hold only 16-22
+  contracts. **Withdrawn claim:** before the audit we reported a clear
+  "favourite-longshot bias" (30-50c brackets winning only 28%); with the price read at
+  the fair time that pattern mostly disappears, so it was largely an artifact of the
+  leaky Saturday price. Check the `contracts` column before trusting any bin.
 """)
 
 md("## 5. Where is the model furthest from the market? (largest errors)")
@@ -185,11 +193,12 @@ code("""
 print(f"median actual / model across Polymarket opening events: {o['actual / model'].median():.2f}")
 """)
 md("""
-Read the table above: the largest under-predictions are online-first or viral
-properties (e.g. *Backrooms*, *The Amazing Digital Circus*), a blockbuster sequel
-whose size presales revealed (*Deadpool & Wolverine*) and an overseas release
-(*Ramayana*); the largest over-predictions are small comedy/faith sequels. The
-median above shows a remaining systematic under-prediction of the films Polymarket
+Read the table above: the largest under-predictions include an online-first
+property (*Backrooms*), a blockbuster sequel whose size presales revealed
+(*Deadpool & Wolverine*) and an overseas release (*Ramayana*); the largest
+over-predictions are mid-size releases such as *Rule Breakers*, *Ella McCay* and the
+faith sequel *I Can Only Imagine 2*. The median above shows a remaining systematic
+under-prediction of the films Polymarket
 chooses to list: listed films have more buzz than our features capture.
 """)
 
@@ -209,10 +218,16 @@ md("""
    films (no article, or the article was created late).
 6. **Daily grosses** used for the drop model assume Monday-Wednesday actuals are
    public before Friday 00:00 UTC (they normally are; Thursday's are not used).
-7. **Small test set.** 237 resolved weekend events (146 openings, 91 later weekends); differences in Brier
-   score of a few thousandths are within noise.
+7. **Small test set.** 228 resolved weekend events with a fair-time price (140
+   openings, 88 later weekends); differences in Brier score of a few thousandths
+   are within noise.
 8. **One model error with known shape:** a normal distribution on the log scale;
    real outcomes have fatter tails (surprise breakouts).
+9. **We looked at the test events while building.** Model versions were chosen on
+   2023 films, but the 2024-2026 Polymarket results were viewed many times during
+   development. Only events from December 2026 on are truly unseen.
+10. **Leakage audit.** Every feature was audited and an automatic leakage test was
+   added; see notebook 03 for the table of leaky / safe / unsure features.
 """)
 
 nb = nbf.v4.new_notebook(); nb['cells'] = cells

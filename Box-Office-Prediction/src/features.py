@@ -35,19 +35,30 @@ def franchise_key(title):
     return t.strip()
 
 
-def _prior_mean(df, key_col, value_col="log_open", how="mean"):
+def _prior_mean(df, key_col, value_col="log_open", how="mean", strict=True):
     """For each row, mean (or most recent, how="last") of value_col over EARLIER
-    rows sharing key_col (lists of keys allowed). Rows sorted by release_date.
-    Re-releases never count as track record."""
+    films sharing a key in key_col (lists of keys allowed). Rows must be sorted
+    by release_date. Re-releases never count as track record.
+
+    strict=True (default, used everywhere since the leakage audit): an earlier
+      film counts only if its opening weekend was over and reported
+      (open_known_date = Monday after it) at least one day before this film's
+      release. The pre-audit rule counted any film RELEASED earlier, so a film
+      released on Wednesday fed the track record of a film opening two days
+      later, before its own opening weekend had happened.
+    strict=False reproduces the pre-audit rule, kept only so the before/after
+    comparison can be reproduced."""
     out = np.full(len(df), np.nan)
-    hist = {}  # key -> list of (date, value)
+    hist = {}  # key -> list of (date it became usable, value)
+    usable = df.open_known_date if strict else df.release_date
     for i, (keys, date, val) in enumerate(zip(df[key_col], df.release_date, df[value_col])):
-        prev = sorted((d, v) for k in keys for (d, v) in hist.get(k, []) if d < date)
+        cutoff = date - pd.Timedelta(days=1) if strict else date - pd.Timedelta(microseconds=1)
+        prev = sorted((d, v) for k in keys for (d, v) in hist.get(k, []) if d <= cutoff)
         if prev:
             out[i] = prev[-1][1] if how == "last" else np.mean([v for _, v in prev])
         if pd.notna(val) and not df.is_rerelease.iat[i]:
             for k in keys:
-                hist.setdefault(k, []).append((date, val))
+                hist.setdefault(k, []).append((usable.iat[i], val))
     return out
 
 
@@ -70,7 +81,23 @@ def load_history(root, before="2015-01-01"):
                          "cast": h.cast, "_history": 1})
 
 
-def features(films, history=None):
+def _open_known_date(df):
+    """Day after the opening weekend ends (Monday actuals). For the team's
+    pre-2015 history rows (no weekend dates) use release date + 3 days."""
+    from check_resolution import bom_end_date
+    out = []
+    for code, dates, rel in zip(df.get("opening_week_code"), df.get("opening_weekend_dates"),
+                                df.release_date):
+        if isinstance(code, str) and isinstance(dates, str):
+            end = bom_end_date(int(code[:4]), dates)
+            out.append(pd.Timestamp(end) + pd.Timedelta(days=1) if end else pd.NaT)
+        else:
+            out.append(rel + pd.Timedelta(days=3))
+    return pd.to_datetime(pd.Series(out, index=df.index))
+
+
+def features(films, history=None, strict=True):
+    """strict: see _prior_mean. Always True except to reproduce pre-audit numbers."""
     df = films.copy()
     df["_history"] = 0
     if history is not None:
@@ -79,6 +106,10 @@ def features(films, history=None):
     df = df.sort_values("release_date").reset_index(drop=True)
     df["log_open"] = np.log10(df.target_opening_gross)
     df["is_rerelease"] = df.is_rerelease.astype("boolean").fillna(False).astype(bool)
+    if "opening_week_code" not in df:
+        df["opening_week_code"] = np.nan
+        df["opening_weekend_dates"] = np.nan
+    df["open_known_date"] = _open_known_date(df)
 
     # size of release (theater count is announced by the studio before opening)
     df["log_theaters"] = np.log10(df.opening_theaters_chart.fillna(df.opening_theaters))
@@ -100,7 +131,7 @@ def features(films, history=None):
     # franchise / sequel
     df["fkey"] = df.title.map(franchise_key)
     df["_fk"] = df.fkey.map(lambda k: [k] if len(k) >= 4 else [])
-    df["franchise_prev_log_open"] = _prior_mean(df, "_fk", how="last")
+    df["franchise_prev_log_open"] = _prior_mean(df, "_fk", how="last", strict=strict)
     df["is_sequel_kw"] = df.keywords.str.contains(r"(?:^|\|)sequel(?:\||$)", na=False).astype(int)
     df["is_franchise"] = (df.franchise_prev_log_open.notna() | (df.is_sequel_kw == 1)).astype(int)
     df["franchise_prev_missing"] = df.franchise_prev_log_open.isna().astype(int)
@@ -108,8 +139,8 @@ def features(films, history=None):
     # track record of director and top-3 cast (earlier films in our data)
     df["_dir"] = df.director.fillna("").map(lambda s: [x.strip() for x in s.split(",") if x.strip()])
     df["_cast"] = df.cast.fillna("").map(lambda s: [x.strip() for x in s.split(",")[:3] if x.strip()])
-    df["director_prev_log_open"] = _prior_mean(df, "_dir")
-    df["cast_prev_log_open"] = _prior_mean(df, "_cast")
+    df["director_prev_log_open"] = _prior_mean(df, "_dir", strict=strict)
+    df["cast_prev_log_open"] = _prior_mean(df, "_cast", strict=strict)
     for c in ["director_prev_log_open", "cast_prev_log_open"]:
         df[c.replace("_log_open", "_missing")] = df[c].isna().astype(int)
 
