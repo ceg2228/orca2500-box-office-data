@@ -8734,3 +8734,11 @@ fetched_utc,status,url,file
 2026-12-05T18:17:03+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ford_v_Ferrari/daily/20190916/20191206,data/raw/wiki_pageviews/75f9e66286a08c3b.json
 2026-12-05T18:17:04+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/The_Rule_of_Jenny_Pen/daily/20250106/20250328,data/raw/wiki_pageviews/0b19f0e121057349.json
 2026-12-05T18:17:06+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Speak_No_Evil_%282024_film%29/daily/20240715/20241004,data/raw/wiki_pageviews/0e9c9bcfb9a5b4ca.json
+2026-12-11T00:30:39+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dune:_Part_Three/daily/20261203/20261209,data/raw/wiki_live/715d0cf159d4cd68.json
+2026-12-11T00:30:39+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dune:_Part_Three/daily/20261015/20261111,data/raw/wiki_live/529f89048501af4f.json
+2026-12-11T00:30:40+00:00,200,https://gamma-api.polymarket.com/events?slug=dune-part-three-opening-weekend-box-office,data/raw/polymarket/live/6133dea04c5a9f57.json
+2026-12-11T00:30:40+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Avengers:_Doomsday/daily/20261203/20261209,data/raw/wiki_live/0dd3f38bef95a7c0.json
+2026-12-11T00:30:40+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Avengers:_Doomsday/daily/20261015/20261111,data/raw/wiki_live/2769d2e4aebb15b3.json
+2026-12-11T00:30:41+00:00,200,https://gamma-api.polymarket.com/events?slug=avengers-doomsday-opening-weekend-box-office,data/raw/polymarket/live/6b2e1fa7d4bb97ca.json
+2026-12-11T00:30:41+00:00,200,https://gamma-api.polymarket.com/events?slug=godzilla-minus-zero-total-domestic-gross-by-december-15-20261108,data/raw/polymarket/live/140592bc80a0ead5.json
+2026-12-11T00:30:42+00:00,200,https://www.boxofficemojo.com/release/rl3834216449/,data/raw/bom/releases/9b8d1d91d6d1290b.html

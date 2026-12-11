@@ -186,11 +186,17 @@ def daily_rows(rid):
     if not s or not s.find("table"):
         return []
     t = pd.read_html(StringIO(str(s.find("table"))))[0]
+    # BOM renamed "Day" to "Day #" and dropped the "Estimated" column on
+    # Dec 11, 2026; accept both layouts (the numbers are identical).
+    t = t.rename(columns={"Day #": "Day"})
     if "Day" not in t or "Daily" not in t:
         return []
+    has_est = "Estimated" in t
     rd = s.select("div.mojo-summary-values > div")
     txt = next((d.get_text(" ", strip=True) for d in rd if d.get_text().strip().startswith("Release Date")), "")
     m = re.search(r"(\w{3} \d{1,2}, \d{4})", txt)
+    if not m:   # new BOM layout (Dec 2026) has no summary boxes: read the page text
+        m = re.search(r"Release Date\s+\w{3}\s+(\w{3} \d{1,2}, \d{4})", s.get_text(" ", strip=True))
     if not m:
         return []
     start = datetime.strptime(m.group(1), "%b %d, %Y")
@@ -201,7 +207,9 @@ def daily_rows(rid):
             continue
         out.append({"release_id": rid, "date": (start + pd.Timedelta(days=day - 1)).date(),
                     "dow": str(r.Date)[:3], "day_in_release": day, "daily_gross": money(str(r.Daily)),
-                    "theaters": integer(str(r.Theaters)), "estimated": str(r.Estimated) == "True"})
+                    "theaters": integer(str(r.Theaters)),
+                    # None = the page no longer says whether the day is an estimate
+                    "estimated": (str(r.Estimated) == "True") if has_est else None})
     return out
 
 

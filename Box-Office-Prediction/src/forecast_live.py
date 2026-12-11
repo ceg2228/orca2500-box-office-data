@@ -58,11 +58,24 @@ def live_ladder(slug):
 
 
 def wiki_views(article, end_day, days=7):
-    """Sum of user pageviews for the `days` days ending end_day (inclusive)."""
+    """Sum of user pageviews for the `days` days ending end_day (inclusive).
+    None if the download failed or a day is missing (see data/raw/fetch_log.csv)."""
     s = (end_day - timedelta(days=days - 1)).strftime("%Y%m%d")
     data = get_json(PV.format(a=article, s=s, e=end_day.strftime("%Y%m%d")), "wiki_live", refresh=True)
     items = (data or {}).get("items", [])
     return sum(i["views"] for i in items) if len(items) == days else None
+
+
+def latest_wiki_window(article, last_day, max_back=3):
+    """Wikimedia publishes a day's views a few hours after midnight UTC, so
+    yesterday may not exist yet: step back up to max_back days.
+    Returns (views in 7 days, views in the 28 days before those, last day used)."""
+    for back in range(max_back + 1):
+        d = last_day - timedelta(days=back)
+        v7 = wiki_views(article, d)
+        if v7:
+            return v7, wiki_views(article, d - timedelta(days=28), days=28), d
+    return None, None, None
 
 
 def opening_forecasts(F):
@@ -77,14 +90,18 @@ def opening_forecasts(F):
         # complete days are used and flagged: views rise as release nears, so an
         # early run understates interest.
         last_day = min(rel.date() - timedelta(days=1), today - timedelta(days=1))
-        v7 = wiki_views(o["wiki"], last_day)
-        v_base = wiki_views(o["wiki"], last_day - timedelta(days=28), days=28)
-        early = last_day < rel.date() - timedelta(days=1)
+        v7, v_base, used_day = latest_wiki_window(o["wiki"], last_day)
+        early = used_day is None or used_day < rel.date() - timedelta(days=1)
         ladder, quoted = live_ladder(o["slug"])
         print(f"\n=== {o['title']} opening ({o['release_date']}) — market quoted {quoted} UTC")
+        if v7:
+            wiki_txt = f"Wikipedia views in the 7 days to {used_day} = {v7:,}"
+        else:
+            wiki_txt = ("Wikipedia views UNAVAILABLE (download failed; see data/raw/fetch_log.csv) "
+                        "-> forecast runs with Wikipedia treated as missing")
         print(f"  measured : previous installment {o['prev_title']} opened "
-              f"${prev.target_opening_gross/1e6:.1f}M; Wikipedia views last 7 days = {v7:,}"
-              + ("  [EARLY: release-week views not available yet]" if early else ""))
+              f"${prev.target_opening_gross/1e6:.1f}M; {wiki_txt}"
+              + ("  [EARLY: release-week views not available yet]" if early and v7 else ""))
         results = {}
         for th in o["ASSUMED_theaters"]:
             row = pd.DataFrame([{
@@ -132,8 +149,9 @@ def godzilla_forecast(F, n_sims=20000, seed=0):
     last = d.date.max()
     to_date = d.daily_gross.sum()
     print(f"\n=== Godzilla Minus Zero total through Dec 15 — market quoted {quoted} UTC")
-    print(f"  measured : ${to_date/1e6:.2f}M through {last.date()} (BOM daily, "
-          f"{int(d.estimated.sum())} estimated days)")
+    est = ("estimate flag not shown on the page" if d.estimated.isna().all()
+           else f"{int(d.estimated.fillna(False).astype(bool).sum())} estimated days")
+    print(f"  measured : ${to_date/1e6:.2f}M through {last.date()} (BOM daily, {est})")
     print(d.tail(7)[["date", "dow", "daily_gross", "theaters", "estimated"]].to_string(index=False))
     end = pd.Timestamp("2026-12-15")
     # simple, transparent projection: each remaining day = same weekday one week

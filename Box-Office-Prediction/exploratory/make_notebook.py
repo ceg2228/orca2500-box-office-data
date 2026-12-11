@@ -249,16 +249,25 @@ md("""
 ## 6. Is the market well calibrated? (the bar we have to beat)
 
 For every resolved Polymarket bracket contract we have the YES price at Friday 00:00
-UTC (around when Thursday previews start) and whether it won. If the market is well
-calibrated, contracts priced at 20c should win about 20% of the time.
-Only standard 3-day weekends are used.
+UTC of the weekend (Thursday 7pm US Eastern, before Thursday-preview grosses are
+reported) and whether it won. If the market is well calibrated, contracts priced at
+20c should win about 20% of the time. Only standard 3-day weekends matched to Box
+Office Mojo are used (the Friday is taken from the Box Office Mojo weekend).
+
+*Corrected in the leakage audit (notebook 03):* an earlier version of this section
+read many prices on Saturday 00:00 UTC, after previews and most of Friday were
+known, which made the market look better calibrated than it was.
 """)
 code("""
 mk = pm_mk.merge(pm_ev[['event_id', 'weekend_days', 'volume_usd']].rename(
     columns={'volume_usd': 'event_volume'}), on='event_id')
 mk = mk[mk.weekend_kind.notna() & (mk.weekend_kind != 'other_weekend') & (mk.weekend_days == 3)]
-mk = mk.dropna(subset=['p_fri0000utc', 'resolved_yes'])
-mk['p'] = mk.p_fri0000utc
+# fair-time price: Friday 00:00 UTC of the Box Office Mojo weekend (src/market_snapshot.py).
+# The earlier version used p_fri0000utc, which for many events was read on Saturday
+# (leakage audit, notebook 03).
+snap = pd.read_csv(DATA / 'pm_snapshots.csv')[['market_id', 'p_snapshot']]
+mk = mk.merge(snap, on='market_id').dropna(subset=['p_snapshot', 'resolved_yes'])
+mk['p'] = mk.p_snapshot
 bins = [0, .05, .15, .3, .5, .7, .85, .95, 1.0001]
 mk['bin'] = pd.cut(mk.p, bins, right=False)
 cal = mk.groupby('bin', observed=True).agg(price=('p', 'mean'), won=('resolved_yes', 'mean'), n=('p', 'size'))
