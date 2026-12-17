@@ -1,0 +1,26 @@
+event_id,film,weekend_kind,weekend_days,rules_end_date,pm_url,pm_resolution_source,pm_winning_bracket,win_low_m,win_high_m,n_bom_candidates,bom_release_id,bom_page,bom_dates,bom_weekend_gross,bom_estimated,status
+15697,Nosferatu,opening,5.0,,https://polymarket.com/event/nosferatu-5-day-opening-weekend-box-office,,>$30m,30.0,,0,,,,,,needs_daily_data
+16538,Den of Thieves 2: Pantera,opening,3.0,,https://polymarket.com/event/den-of-thieves-2-pantera-opening-weekend-box-office,,<$16m,,16.0,0,,,,,,no_bom_match
+25829,From the World of John Wick: Ballerina,opening,3.0,2025-06-08,https://polymarket.com/event/from-the-world-of-john-wick-ballerina-opening-weekend-box-office,the-numbers.com,<$29m,,29.0,0,,,,,,no_bom_match
+63131,Regretting You,opening,2.0,2025-10-26,https://polymarket.com/event/regretting-you-opening-weekend-box-office,the-numbers.com,>9m,9.0,,0,,,,,,no_bom_match
+63132,Chainsaw Man – The Movie: Reze Arc,opening,2.0,2025-10-26,https://polymarket.com/event/chainsaw-man-the-movie-reze-arc-opening-weekend-box-office,the-numbers.com,>14m,14.0,,0,,,,,,no_bom_match
+63133,Springsteen: Deliver Me from Nowhere,opening,2.0,2025-10-26,https://polymarket.com/event/springsteen-deliver-me-from-nowhere-opening-weekend-box-office,the-numbers.com,8-9m,8.0,9.0,0,,,,,,no_bom_match
+67161,Black to the Future,opening,3.0,2025-11-02,https://polymarket.com/event/black-to-the-future-opening-weekend-box-office,boxofficemojo.com,<3.5m,,3.5,0,,,,,,no_bom_match
+107522,Marty Supreme,opening,4.0,2025-12-28,https://polymarket.com/event/marty-supreme-opening-weekend-box-office,the-numbers.com,>11.5m,11.5,,0,,,,,,needs_daily_data
+112006,Anaconda,opening,4.0,2025-12-28,https://polymarket.com/event/anaconda-opening-weekend-box-office,the-numbers.com,23-27m,23.0,27.0,0,,,,,,needs_daily_data
+112014,Song Sung Blue,opening,4.0,2025-12-28,https://polymarket.com/event/song-sung-blue-opening-weekend-box-office,the-numbers.com,11-13m,11.0,13.0,0,,,,,,needs_daily_data
+119878,Marty Supreme,opening,5.0,2025-12-29,https://polymarket.com/event/marty-supreme-opening-weekend-box-office-567,the-numbers.com,>25m,25.0,,0,,,,,,needs_daily_data
+159944,28 Years Later: Bone Temple,opening,3.0,2026-01-18,https://polymarket.com/event/28-years-later-bone-temple-opening-weekend-box-office,the-numbers.com,<16m,,16.0,0,,,,,,no_bom_match
+276608,The Super Mario Galaxy Movie,opening,5.0,2026-04-05,https://polymarket.com/event/the-super-mario-galaxy-movie-opening-weekend-box-office,boxofficemojo.com,190-200m,190.0,200.0,0,,,,,,needs_daily_data
+478328,The Mandalorian and Grogu,opening,4.0,2026-05-25,https://polymarket.com/event/the-mandalorian-and-grogu-4-day-opening-weekend-box-office,the-numbers.com,92-102m,92.0,102.0,0,,,,,,needs_daily_data
+506034,Michael,weekend_5,4.0,2026-05-25,https://polymarket.com/event/michael-5th-weekend-box-office,the-numbers.com,,,,1,rl1246593025,/weekend/2026W21/occasion/us_memorialday_weekend/,May 22-25Memorial Day wknd,27100286.0,False,no_single_winner_on_pm
+527174,The Mandalorian and Grogu,weekend_2,3.0,2026-05-31,https://polymarket.com/event/the-mandalorian-and-grogu-2nd-weekend-box-office,the-numbers.com,<25m,,25.0,0,,,,,,no_bom_match
+552179,The Amazing Digital Circus: The Last Act,opening,4.0,2026-06-07,https://polymarket.com/event/the-amazing-digital-circus-the-last-act-opening-weekend-box-office,the-numbers.com,14m+,14.0,,0,,,,,,needs_daily_data
+648365,Minions & Monsters,opening,5.0,2026-07-05,https://polymarket.com/event/minions-monsters-opening-weekend-box-office,the-numbers.com,<68m,,68.0,0,,,,,,needs_daily_data
+1071224,Avengers: Endgame Encore,opening,3.0,2026-09-27,https://polymarket.com/event/avengers-endgame-encore-opening-weekend-box-office,the-numbers.com,25-28m,25.0,28.0,0,,,,,,no_bom_match
+1185415,Other Mommy,weekend_2,3.0,2026-10-18,https://polymarket.com/event/other-mommy-2nd-weekend-box-office-20261018,the-numbers.com,,,,1,rl1875148801,/weekend/2026W42/,Oct 16-18,8204680.0,False,no_single_winner_on_pm
+1226757,Ali G: Who Iz I?,opening,3.0,2026-10-25,https://polymarket.com/event/ali-g-who-iz-i-opening-weekend-box-office-20261025,the-numbers.com,<2M,,2.0,0,,,,,,no_bom_match
+1268812,Wildwood,weekend_2,3.0,2026-11-01,https://polymarket.com/event/wildwood-2nd-weekend-box-office,the-numbers.com,7m-9m,7.0,9.0,1,rl3065282561,/weekend/2026W44/,Oct 30-Nov 1,9011967.0,False,DISAGREE
+1403252,I Play Rocky,opening,3.0,2026-11-22,https://polymarket.com/event/i-play-rocky-opening-weekend-box-office-20261116,the-numbers.com,7m-10m,7.0,10.0,0,,,,,,no_bom_match
+1410294,Paper Tiger,opening,3.0,2026-11-22,https://polymarket.com/event/paper-tiger-opening-weekend-box-office-20261116,the-numbers.com,<4m,,4.0,0,,,,,,no_bom_match
+1464200,I Play Rocky,weekend_2,3.0,2026-11-29,https://polymarket.com/event/i-play-rocky-2nd-weekend-box-office,the-numbers.com,6.5m-7m,6.5,7.0,0,,,,,,no_bom_match

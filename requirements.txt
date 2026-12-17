@@ -1,0 +1,11 @@
+# Tested Dec 2026 with: pandas 2.3.3, numpy 2.5.3, scipy 1.18.1, scikit-learn 1.10.0, Python 3.13.
+# pandas 3.x is NOT compatible (leakage_test.py fails with "could not convert string to float: 'PG'").
+pandas>=2.2,<3
+numpy
+scipy
+scikit-learn
+requests
+beautifulsoup4
+lxml
+nbformat      # only for notebooks/make_notebook*.py
+matplotlib    # only for the notebooks

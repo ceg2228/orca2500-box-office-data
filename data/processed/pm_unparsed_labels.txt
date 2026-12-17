@@ -1,0 +1,149 @@
+1-box-office-this-weekend	Avengers: Endgame Encore
+1-box-office-this-weekend	Film A
+1-box-office-this-weekend	Film B
+1-box-office-this-weekend	Film C
+1-box-office-this-weekend	Heart of the Beast
+1-box-office-this-weekend	Other
+1-box-office-this-weekend	Primetime
+1-box-office-this-weekend	Resident Evil
+box-office-nov-22-26	Napoleon >$32.5m 5-day open?
+box-office-nov-22-26	Wish >$55m 5-day open?
+highest-domestically-grossing-2025-film-on-march-15	A Minecraft Movie
+highest-domestically-grossing-2025-film-on-march-15	Avatar: Fire and Ash
+highest-domestically-grossing-2025-film-on-march-15	Other
+highest-domestically-grossing-2025-film-on-march-15	Zootopia 2
+highest-grossing-movie-in-2024	Deadpool 3
+highest-grossing-movie-in-2024	Despicable Me 4
+highest-grossing-movie-in-2024	Dune: Part 2
+highest-grossing-movie-in-2024	Furiosa: A Mad Max Saga
+highest-grossing-movie-in-2024	Inside Out 2
+highest-grossing-movie-in-2024	Joker 2
+highest-grossing-movie-in-2024	Other
+highest-grossing-movie-in-2025	A Minecraft Movie
+highest-grossing-movie-in-2025	Avatar 3
+highest-grossing-movie-in-2025	Captain America: Brave New World
+highest-grossing-movie-in-2025	How to Train Your Dragon
+highest-grossing-movie-in-2025	Jurassic World: Rebirth
+highest-grossing-movie-in-2025	Lilo & Stitch
+highest-grossing-movie-in-2025	Movie B
+highest-grossing-movie-in-2025	Movie C
+highest-grossing-movie-in-2025	Movie D
+highest-grossing-movie-in-2025	Movie E
+highest-grossing-movie-in-2025	Movie F
+highest-grossing-movie-in-2025	Movie G
+highest-grossing-movie-in-2025	Movie H
+highest-grossing-movie-in-2025	Movie I
+highest-grossing-movie-in-2025	Movie J
+highest-grossing-movie-in-2025	Movie K
+highest-grossing-movie-in-2025	Other
+highest-grossing-movie-in-2025	Superman
+highest-grossing-movie-in-2025	The Fantastic Four: First Steps
+highest-grossing-movie-in-2025	Thunderbolts
+highest-grossing-movie-in-2025	Wicked: For Good
+highest-grossing-movie-in-2025	Zootopia 2
+highest-grossing-movie-this-weekend-april-3	A Great Awakening
+highest-grossing-movie-this-weekend-april-3	Hoppers
+highest-grossing-movie-this-weekend-april-3	Movie A
+highest-grossing-movie-this-weekend-april-3	Movie B
+highest-grossing-movie-this-weekend-april-3	Movie C
+highest-grossing-movie-this-weekend-april-3	Movie D
+highest-grossing-movie-this-weekend-april-3	Movie E
+highest-grossing-movie-this-weekend-april-3	Movie F
+highest-grossing-movie-this-weekend-april-3	Movie G
+highest-grossing-movie-this-weekend-april-3	Movie H
+highest-grossing-movie-this-weekend-april-3	Movie I
+highest-grossing-movie-this-weekend-april-3	Movie J
+highest-grossing-movie-this-weekend-april-3	Movie K
+highest-grossing-movie-this-weekend-april-3	Other
+highest-grossing-movie-this-weekend-april-3	Project Hail Mary
+highest-grossing-movie-this-weekend-april-3	The Drama
+highest-grossing-movie-this-weekend-april-3	The Super Mario Galaxy Movie
+highest-grossing-movie-this-weekend-march-13	GOAT
+highest-grossing-movie-this-weekend-march-13	Hoppers
+highest-grossing-movie-this-weekend-march-13	Movie A
+highest-grossing-movie-this-weekend-march-13	Movie B
+highest-grossing-movie-this-weekend-march-13	Movie C
+highest-grossing-movie-this-weekend-march-13	Movie D
+highest-grossing-movie-this-weekend-march-13	Movie E
+highest-grossing-movie-this-weekend-march-13	Movie F
+highest-grossing-movie-this-weekend-march-13	Movie G
+highest-grossing-movie-this-weekend-march-13	Movie H
+highest-grossing-movie-this-weekend-march-13	Movie I
+highest-grossing-movie-this-weekend-march-13	Movie J
+highest-grossing-movie-this-weekend-march-13	Movie K
+highest-grossing-movie-this-weekend-march-13	Other
+highest-grossing-movie-this-weekend-march-13	Reminders of Him
+highest-grossing-movie-this-weekend-march-13	Scream 7
+highest-grossing-movie-this-weekend-march-13	Wuthering Heights
+highest-grossing-movie-this-weekend-march-27	Hoppers
+highest-grossing-movie-this-weekend-march-27	Movie A
+highest-grossing-movie-this-weekend-march-27	Movie B
+highest-grossing-movie-this-weekend-march-27	Movie C
+highest-grossing-movie-this-weekend-march-27	Movie D
+highest-grossing-movie-this-weekend-march-27	Movie E
+highest-grossing-movie-this-weekend-march-27	Movie F
+highest-grossing-movie-this-weekend-march-27	Movie G
+highest-grossing-movie-this-weekend-march-27	Movie H
+highest-grossing-movie-this-weekend-march-27	Movie I
+highest-grossing-movie-this-weekend-march-27	Movie J
+highest-grossing-movie-this-weekend-march-27	Movie K
+highest-grossing-movie-this-weekend-march-27	Movie L
+highest-grossing-movie-this-weekend-march-27	Movie M
+highest-grossing-movie-this-weekend-march-27	Movie N
+highest-grossing-movie-this-weekend-march-27	Movie O
+highest-grossing-movie-this-weekend-march-27	Other
+highest-grossing-movie-this-weekend-march-27	Project Hail Mary
+highest-grossing-movie-this-weekend-march-27	Ready or Not 2: Here I Come
+highest-grossing-movie-this-weekend-march-27	Reminders of Him
+highest-grossing-movie-this-weekend-march-27	They Will Kill You
+highest-grossing-movie-this-weekend-may-8	Michael
+highest-grossing-movie-this-weekend-may-8	Mortal Kombat 2
+highest-grossing-movie-this-weekend-may-8	Movie A
+highest-grossing-movie-this-weekend-may-8	Movie B
+highest-grossing-movie-this-weekend-may-8	Movie C
+highest-grossing-movie-this-weekend-may-8	Movie D
+highest-grossing-movie-this-weekend-may-8	Movie E
+highest-grossing-movie-this-weekend-may-8	Movie F
+highest-grossing-movie-this-weekend-may-8	Movie G
+highest-grossing-movie-this-weekend-may-8	Movie H
+highest-grossing-movie-this-weekend-may-8	Movie I
+highest-grossing-movie-this-weekend-may-8	Movie J
+highest-grossing-movie-this-weekend-may-8	Movie K
+highest-grossing-movie-this-weekend-may-8	Other
+highest-grossing-movie-this-weekend-may-8	The Devil Wears Prada 2
+hunger-games-ballad-of-songbirds-snakes-opening-weekend	>The Marvels ($46,110,859)
+second-highest-grossing-movie-this-weekend-may-8	Michael
+second-highest-grossing-movie-this-weekend-may-8	Mortal Kombat 2
+second-highest-grossing-movie-this-weekend-may-8	Movie A
+second-highest-grossing-movie-this-weekend-may-8	Movie B
+second-highest-grossing-movie-this-weekend-may-8	Movie C
+second-highest-grossing-movie-this-weekend-may-8	Movie D
+second-highest-grossing-movie-this-weekend-may-8	Movie E
+second-highest-grossing-movie-this-weekend-may-8	Movie F
+second-highest-grossing-movie-this-weekend-may-8	Movie G
+second-highest-grossing-movie-this-weekend-may-8	Movie H
+second-highest-grossing-movie-this-weekend-may-8	Movie I
+second-highest-grossing-movie-this-weekend-may-8	Movie J
+second-highest-grossing-movie-this-weekend-may-8	Movie K
+second-highest-grossing-movie-this-weekend-may-8	Other
+second-highest-grossing-movie-this-weekend-may-8	The Devil Wears Prada 2
+the-marvels-opening-weekend	>$45 million 3-day weekend?
+the-marvels-opening-weekend	>$55 million 3-day weekend?
+the-marvels-opening-weekend	>$65 million 3-day weekend?
+the-marvels-opening-weekend	>$75 million 3-day weekend?
+the-marvels-opening-weekend	>Morbius ($39,005,895)
+will-spider-man-brand-new-day-overtake-star-wars-the-force-awakens-by	September 13
+will-spider-man-brand-new-day-overtake-star-wars-the-force-awakens-by	September 15
+will-spider-man-brand-new-day-overtake-star-wars-the-force-awakens-by	September 17
+will-spider-man-brand-new-day-overtake-star-wars-the-force-awakens-by	September 19
+will-spider-man-brand-new-day-overtake-star-wars-the-force-awakens-by	September 21
+when-will-avengers-doomsday-reach-1b-domestic-box-office	After January
+when-will-avengers-doomsday-reach-1b-domestic-box-office	By Jan 15
+when-will-avengers-doomsday-reach-1b-domestic-box-office	Jan 16-20
+when-will-avengers-doomsday-reach-1b-domestic-box-office	Jan 21-25
+when-will-avengers-doomsday-reach-1b-domestic-box-office	Jan 26-31
+where-will-2026-rank-among-the-highest-uptspt-domestic-box-office-years-on-record-20260807033449401	10th-12th
+where-will-2026-rank-among-the-highest-uptspt-domestic-box-office-years-on-record-20260807033449401	13th-15th
+where-will-2026-rank-among-the-highest-uptspt-domestic-box-office-years-on-record-20260807033449401	6th or higher
+where-will-2026-rank-among-the-highest-uptspt-domestic-box-office-years-on-record-20260807033449401	7th-9th
+where-will-2026-rank-among-the-highest-uptspt-domestic-box-office-years-on-record-20260807033449401	Below 15th
