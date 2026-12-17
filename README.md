@@ -2,7 +2,7 @@
 
 Clean Dec 11 snapshot (Bets 2 and 3), built from commit `028451e` of branch
 `dec11-bet-2-3` (code from `96dc413`, Dec 11 data and docs added in `028451e`). Same code, same model, same numbers; files were only moved
-into the layout below. Unused files are in `archive/` (see `archive/ARCHIVE_MANIFEST.md`).
+into the layout below. Files that were being unused were put in `archive/` (see `archive/ARCHIVE_MANIFEST.md`).
 
 Every number in `data/` was downloaded by a script in `src/`. Nothing is typed in
 by hand, estimated, or imputed (except the clearly marked ASSUMED inputs in the
