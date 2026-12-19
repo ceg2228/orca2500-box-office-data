@@ -1,0 +1,77 @@
+{
+    "meta": {
+        "chart_entries_count": 2,
+        "releases_count": 1,
+        "generated_at": "2026-12-19T22:47:16+00:00",
+        "related_endpoints": {
+            "summary": {
+                "url": "https://api.the-numbers.com/movie/Avengers-Doomsday-(2026)",
+                "credits": 3
+            },
+            "cast-and-crew": {
+                "url": "https://api.the-numbers.com/movie/Avengers-Doomsday-(2026)/cast-and-crew",
+                "credits": 1
+            },
+            "international": {
+                "url": "https://api.the-numbers.com/movie/Avengers-Doomsday-(2026)/international",
+                "credits": 15
+            }
+        },
+        "credit_cost": 15,
+        "credits_remaining": 1485
+    },
+    "data": {
+        "movie": {
+            "movie_odid": 557820100,
+            "movie_od_name": "Avengers Doomsday (2026)",
+            "movie_display_name": "Avengers: Doomsday",
+            "api_url": "https://api.the-numbers.com/movie/Avengers-Doomsday-(2026)"
+        },
+        "chart_entries": [
+            {
+                "chart_date": "2026-12-17",
+                "chart_type": "Previews",
+                "chart_type_od_name": "Previews",
+                "rank": 1,
+                "previous_rank": 0,
+                "ranked": true,
+                "revenue": 75000000,
+                "total_revenue": 75000000,
+                "tickets": 6112469,
+                "total_tickets": 6112469,
+                "theater_count": 0,
+                "days_in_release": 0,
+                "revenue_estimated": true
+            },
+            {
+                "chart_date": "2026-12-18",
+                "chart_type": "Daily",
+                "chart_type_od_name": "Daily",
+                "rank": 1,
+                "previous_rank": 0,
+                "ranked": true,
+                "revenue": 180000000,
+                "total_revenue": 180000000,
+                "tickets": 14669927,
+                "total_tickets": 14669927,
+                "theater_count": 4020,
+                "days_in_release": 1,
+                "revenue_estimated": true
+            }
+        ],
+        "releases": [
+            {
+                "region_odid": 20308,
+                "region_od_name": "North America (Movie Territory)",
+                "region_display_name": "North America",
+                "release_date": "2026-12-18",
+                "release_date_accuracy": "Day",
+                "release_pattern": "Wide",
+                "release_description": "",
+                "distributor": "Walt Disney",
+                "distributor_od_name": "Walt Disney",
+                "distributor_odid": 20101
+            }
+        ]
+    }
+}

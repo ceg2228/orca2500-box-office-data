@@ -1,0 +1,89 @@
+{
+    "meta": {
+        "chart_entries_count": 2,
+        "releases_count": 2,
+        "generated_at": "2026-12-19T22:47:17+00:00",
+        "related_endpoints": {
+            "summary": {
+                "url": "https://api.the-numbers.com/movie/Dune-Part-Three-(2026)",
+                "credits": 3
+            },
+            "cast-and-crew": {
+                "url": "https://api.the-numbers.com/movie/Dune-Part-Three-(2026)/cast-and-crew",
+                "credits": 1
+            },
+            "international": {
+                "url": "https://api.the-numbers.com/movie/Dune-Part-Three-(2026)/international",
+                "credits": 15
+            }
+        },
+        "credit_cost": 15,
+        "credits_remaining": 1470
+    },
+    "data": {
+        "movie": {
+            "movie_odid": 704190100,
+            "movie_od_name": "Dune Part Three (2026)",
+            "movie_display_name": "Dune: Part Three",
+            "api_url": "https://api.the-numbers.com/movie/Dune-Part-Three-(2026)"
+        },
+        "chart_entries": [
+            {
+                "chart_date": "2026-12-17",
+                "chart_type": "Previews",
+                "chart_type_od_name": "Previews",
+                "rank": 2,
+                "previous_rank": 0,
+                "ranked": true,
+                "revenue": 20000000,
+                "total_revenue": 20000000,
+                "tickets": 1629992,
+                "total_tickets": 1629992,
+                "theater_count": 3200,
+                "days_in_release": 0,
+                "revenue_estimated": true
+            },
+            {
+                "chart_date": "2026-12-18",
+                "chart_type": "Daily",
+                "chart_type_od_name": "Daily",
+                "rank": 2,
+                "previous_rank": 0,
+                "ranked": true,
+                "revenue": 40000000,
+                "total_revenue": 40000000,
+                "tickets": 3259984,
+                "total_tickets": 3259984,
+                "theater_count": 3602,
+                "days_in_release": 1,
+                "revenue_estimated": true
+            }
+        ],
+        "releases": [
+            {
+                "region_odid": 20308,
+                "region_od_name": "North America (Movie Territory)",
+                "region_display_name": "North America",
+                "release_date": "2026-12-18",
+                "release_date_accuracy": "Day",
+                "release_pattern": "Wide",
+                "release_description": "",
+                "distributor": "Warner Bros.",
+                "distributor_od_name": "Warner Bros",
+                "distributor_odid": 10101
+            },
+            {
+                "region_odid": 20308,
+                "region_od_name": "North America (Movie Territory)",
+                "region_display_name": "North America",
+                "release_date": "2026-12-18",
+                "release_date_accuracy": "Day",
+                "release_pattern": "IMAX",
+                "release_description": null,
+                "distributor": "Warner Bros.",
+                "distributor_od_name": "Warner Bros",
+                "distributor_odid": 10101
+            }
+        ]
+    }
+}

@@ -1,0 +1,9 @@
+film,date,chart_type,tn_revenue,tn_total,tn_theaters,tn_estimated,bom_revenue,source_file
+Avengers: Doomsday,2026-12-17,Previews,75000000.0,75000000.0,0.0,True,,Avengers-Doomsday-(2026)_domestic_2026-12-19T2247Z.json
+Avengers: Doomsday,2026-12-18,Daily,180000000.0,180000000.0,4020.0,True,180000000.0,Avengers-Doomsday-(2026)_domestic_2026-12-19T2247Z.json
+Avengers: Doomsday,2026-12-19,(not posted),,,,,,Avengers-Doomsday-(2026)_domestic_2026-12-19T2247Z.json
+Avengers: Doomsday,2026-12-20,(not posted),,,,,,Avengers-Doomsday-(2026)_domestic_2026-12-19T2247Z.json
+Dune: Part Three,2026-12-17,Previews,20000000.0,20000000.0,3200.0,True,,Dune-Part-Three-(2026)_domestic_2026-12-19T2247Z.json
+Dune: Part Three,2026-12-18,Daily,40000000.0,40000000.0,3602.0,True,40000000.0,Dune-Part-Three-(2026)_domestic_2026-12-19T2247Z.json
+Dune: Part Three,2026-12-19,(not posted),,,,,,Dune-Part-Three-(2026)_domestic_2026-12-19T2247Z.json
+Dune: Part Three,2026-12-20,(not posted),,,,,,Dune-Part-Three-(2026)_domestic_2026-12-19T2247Z.json
