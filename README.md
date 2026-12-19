@@ -15,23 +15,23 @@ Dec 11 bet scripts). See `data/SOURCES.md` for what each table contains and wher
 ├── requirements.txt
 ├── .gitignore
 ├── src/                      # all active Python (run every command from the project root)
-│   ├── common.py             #   paths (ROOT, data/raw, data/processed, data/raw/team) + cached HTTP
-│   ├── fetch_polymarket.py   #   1. data
+│   ├── common.py             #   paths (ROOT, data/raw, data/processed, data/raw/team)+cached HTTP
+│   ├── fetch_polymarket.py   #   19-21: data, downloaded to data/raw/; tables to data/processed
 │   ├── fetch_boxoffice.py
-│   ├── check_resolution.py
 │   ├── fetch_wiki_views.py
-│   ├── build_dataset.py
-│   ├── market_snapshot.py
-│   ├── features.py           #   feature engineering (imported)
-│   ├── models.py             #   model classes (imported)
-│   ├── dev_eval.py           #   2. models and validation
-│   ├── backtest.py
+│   ├── check_resolution.py  # match polymarket events to Box Office Mojo films
+│   ├── market_snapshot.py   #   records market price for each bracket at friday 00:00 UTC 
+│   ├── build_dataset.py     #   joins everything + tmdb_movies.csv info films.csv
+│   ├── features.py           #   feature engineering (imported) - turns films.csv > model inputs
+│   ├── models.py             #   model classes (imported) - defines LogNormalModel and math ?
+│   ├── dev_eval.py           #   choose settings on 2023 ?
+│   ├── backtest.py            # 28-29: = rolling test ? against polymarket 2024-26. 
 │   ├── significance.py
-│   ├── leakage_test.py
-│   ├── honest_eval.py
-│   ├── forecast_live.py      #   3. live forecasts
-│   ├── fetch_dec11.py        #   4. Dec 11 bets (Bet 2 Zero A.D. opening, Bet 3 Hunger Games wk 4)
-│   ├── friday_multiplier.py
+│   ├── leakage_test.py        # prove that nothing is leaky
+│   ├── honest_eval.py          # train before 2026, test on 2026 ?
+│   ├── forecast_live.py      #   3. live forecasts (prerelease model against live pricing for current openings)
+│   ├── fetch_dec11.py        #   33-37: Dec 11 bets specific (Bet 2 Zero A.D. opening, Bet 3 Hunger Games wk 4)
+│   ├── friday_multiplier.py  
 │   ├── validate_friday.py
 │   ├── crosscheck_dec11.py
 │   └── bets_dec11.py
