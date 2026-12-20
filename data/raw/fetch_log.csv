@@ -8742,3 +8742,11 @@ fetched_utc,status,url,file
 2026-12-11T00:30:41+00:00,200,https://gamma-api.polymarket.com/events?slug=avengers-doomsday-opening-weekend-box-office,data/raw/polymarket/live/6b2e1fa7d4bb97ca.json
 2026-12-11T00:30:41+00:00,200,https://gamma-api.polymarket.com/events?slug=godzilla-minus-zero-total-domestic-gross-by-december-15-20261108,data/raw/polymarket/live/140592bc80a0ead5.json
 2026-12-11T00:30:42+00:00,200,https://www.boxofficemojo.com/release/rl3834216449/,data/raw/bom/releases/9b8d1d91d6d1290b.html
+2026-12-20T01:40:08+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dune:_Part_Three/daily/20261211/20261217,data/raw/wiki_live/7c93aa1567016a4b.json
+2026-12-20T01:40:08+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dune:_Part_Three/daily/20261023/20261119,data/raw/wiki_live/fc16c8dfce27e407.json
+2026-12-20T01:40:09+00:00,200,https://gamma-api.polymarket.com/events?slug=dune-part-three-opening-weekend-box-office,data/raw/polymarket/live/6133dea04c5a9f57.json
+2026-12-20T01:40:09+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Avengers:_Doomsday/daily/20261211/20261217,data/raw/wiki_live/f8013f38ac9a8dbd.json
+2026-12-20T01:40:09+00:00,200,https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Avengers:_Doomsday/daily/20261023/20261119,data/raw/wiki_live/6cc40d34969ba8b6.json
+2026-12-20T01:40:10+00:00,200,https://gamma-api.polymarket.com/events?slug=avengers-doomsday-opening-weekend-box-office,data/raw/polymarket/live/6b2e1fa7d4bb97ca.json
+2026-12-20T01:40:10+00:00,200,https://gamma-api.polymarket.com/events?slug=godzilla-minus-zero-total-domestic-gross-by-december-15-20261108,data/raw/polymarket/live/140592bc80a0ead5.json
+2026-12-20T01:40:11+00:00,200,https://www.boxofficemojo.com/release/rl3834216449/,data/raw/bom/releases/9b8d1d91d6d1290b.html

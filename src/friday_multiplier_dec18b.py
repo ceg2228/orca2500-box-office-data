@@ -15,10 +15,15 @@ Scenarios per film (all in $M, 200,000 Monte Carlo draws):
  (b) franchise only: same method with Endgame / Infinity War / Age of Ultron for
      Avengers and Dune: Part Two for Dune. Dune has n=1, so its spread is borrowed
      from (a) (no spread can be estimated from one film).
- (c) Deadline Saturday projection (Avengers $370M+, Dune $80-85M -> 82.5), log-normal,
-     centre shifted by the bias measured in src/deadline_projections.py, sd from the
-     same file: the $50M+ projections if n >= 10, otherwise 0.04 (log10 units).
-     Also written: c with sd 0.03 / 0.04 / 0.06 for the sensitivity check.
+ (c) Deadline Saturday projection (Avengers $370M+, Dune $80-85M -> 82.5), log-normal
+     (log10 units). The bias and sd depend on where the market sits (step 2.5,
+     bets/dec18b/dvm_films.csv: one ladder per film, closed-bracket medians):
+       live market median (newest ladder) below Deadline -> the "below" group's bias
+         shrunk halfway toward the overall step-1 bias (+0.0169; only 13 films), and
+         sd = max(group sd, overall step-1 sd 0.0268)
+       otherwise -> the "above" group's bias and sd
+     Overall step-1 figures: src/deadline_projections.py ($50M+ projections).
+     Also written: c with sd 0.03 / 0.04 / 0.06 (same centre) for the sensitivity check.
 Friday (incl. previews): $180M Avengers, $40M Dune (Deadline / Box Office Mojo /
 The Numbers all agree). Previews: The Numbers JSON in bets/dec18/thenumbers/.
 Usage : python src/friday_multiplier_dec18b.py  (after src/fetch_dec18b.py and
@@ -97,6 +102,28 @@ def deadline_error():
                                              f"bias from all wide openers (n={len(E)})")
 
 
+def market_groups():
+    """log10(actual / Deadline) by where the Sat 7 PM market median sat (step 2.5)."""
+    F = pd.read_csv(OUT / "dvm_films.csv")
+    F = F.sort_values("n_brackets", ascending=False).drop_duplicates("film")   # one ladder per film
+    F = F[F.median_note.isna() & F.market_vs_deadline.isin(["below", "above"])]
+    F["err"] = np.log10(F.actual / F.deadline_proj)
+    return {k: (g.err.mean(), g.err.std(), len(g)) for k, g in F.groupby("market_vs_deadline")}
+
+
+def live_median(g):
+    """Median of the live bracket distribution (normalized mids), linear within a bracket."""
+    g = g.sort_values("low_m", na_position="first")
+    cum = 0.0
+    for r in g.itertuples():
+        if cum + r.market_norm >= 0.5:
+            if pd.isna(r.low_m) or pd.isna(r.high_m):
+                return r.high_m if pd.isna(r.low_m) else r.low_m
+            return r.low_m + (0.5 - cum) / r.market_norm * (r.high_m - r.low_m)
+        cum += r.market_norm
+    return np.nan
+
+
 def sim_preview(fri, prev, mu, sd, rng):
     fo = (fri - prev) * np.exp(rng.normal(0, FRI_ONLY_ERR, N_SIMS))
     return prev + fo * np.exp(rng.normal(mu, sd, N_SIMS))
@@ -126,8 +153,15 @@ def main():
     print(f"  all comps n={len(C)}: mean {np.exp(la.mean()):.3f}x, log-sd {la.std():.3f}")
 
     bias, sd, why = deadline_error()
-    print(f"\n=== Deadline Saturday error (log10 actual/projection): bias {bias:+.4f} "
+    print(f"\n=== Deadline Saturday error (log10 actual/projection), overall: bias {bias:+.4f} "
           f"(x{10 ** bias:.3f}), sd {sd:.4f} [{why}]")
+    G = market_groups()
+    for k, (b, s, n) in G.items():
+        print(f"  market {k} Deadline at Sat 7 PM: n={n}, bias {b:+.4f} (x{10 ** b:.3f}), sd {s:.4f}")
+    b_below = (G["below"][0] + bias) / 2                 # shrink halfway to the overall bias
+    s_below = max(G["below"][1], sd)
+    print(f"  'below' branch after shrinkage: bias {b_below:+.4f} (x{10 ** b_below:.3f}), sd {s_below:.4f}; "
+          f"'above' branch: bias {G['above'][0]:+.4f} (x{10 ** G['above'][0]:.3f}), sd {G['above'][1]:.4f}")
 
     lpath = sorted(glob.glob(str(OUT / "pm_ladders_*.csv")))[-1]
     lad = pd.read_csv(lpath)
@@ -148,15 +182,23 @@ def main():
             "b": sim_preview(fri, prev, lf.mean(), sd_b, rng),
         }
         z = rng.normal(0, 1, N_SIMS)
-        centre = F["deadline"] * 10 ** bias
-        sims["c"] = centre * 10 ** (sd * z)
+        med = live_median(lad[lad.event == F["event"]])
+        branch = "below" if med < F["deadline"] else "above"
+        c_bias, c_sd = (b_below, s_below) if branch == "below" else G["above"][:2]
+        centre = F["deadline"] * 10 ** c_bias
+        sims["c"] = centre * 10 ** (c_sd * z)
         for s in C_SENS:
             sims[f"c_sd{s}"] = centre * 10 ** (s * z)
         print(f"\n=== {film}: Friday ${fri:.0f}M incl. previews ${prev:.1f}M ({prev / fri:.0%}; "
               f"{src.split('/')[-1]}); Friday-only ${fri - prev:.1f}M")
         print(f"  (b) franchise comps: {', '.join(fr.title)} -> mean {np.exp(lf.mean()):.3f}x, "
               f"log-sd {sd_b:.3f}{'' if len(fr) >= 2 else ' (borrowed from (a): n=1)'}")
-        print(f"  (c) Deadline ${F['deadline']}M x {10 ** bias:.3f} = centre ${centre:.1f}M, sd {sd:.4f} log10")
+        print(f"  (c) live market median ${med:.1f}M is {branch.upper()} Deadline's ${F['deadline']}M -> "
+              f"'{branch}' branch: centre ${F['deadline']}M x {10 ** c_bias:.3f} = ${centre:.1f}M, "
+              f"sd {c_sd:.4f} log10")
+        scen.append({"film": film, "scenario": "c_branch", "median": centre, "p10": np.nan,
+                     "p90": np.nan, "note": f"{branch}; live market median {med:.2f}; "
+                     f"bias {c_bias:+.4f}; sd {c_sd:.4f}"})
         for k, v in sims.items():
             scen.append({"film": film, "scenario": k, "median": np.median(v),
                          "p10": np.percentile(v, 10), "p90": np.percentile(v, 90)})

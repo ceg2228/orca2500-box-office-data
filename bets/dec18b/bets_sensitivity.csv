@@ -1,17 +1,17 @@
 event,bet,w_model,scenario_c,price,q,edge,stake,expected_pnl
-avengers_opening,YES 400m+,0.25,step-1 sd,0.01,0.0824,0.0724,18,130.32
-avengers_opening,YES 400m+,0.25,sd0.03,0.01,0.0863,0.0763,19,144.97
-avengers_opening,YES 400m+,0.25,sd0.04,0.01,0.095,0.085,21,178.46
-avengers_opening,YES 400m+,0.25,sd0.06,0.01,0.1042,0.0942,24,226.09
-avengers_opening,YES 400m+,0.5,step-1 sd,0.01,0.1553,0.1453,37,537.54
-avengers_opening,YES 400m+,0.5,sd0.03,0.01,0.1631,0.1531,39,597.04
-avengers_opening,YES 400m+,0.5,sd0.04,0.01,0.1804,0.1704,43,732.92
-avengers_opening,YES 400m+,0.5,sd0.06,0.01,0.1989,0.1889,48,906.68
-dune_opening,NO 70m-90m,0.25,step-1 sd,0.043,0.0948,0.0518,14,16.88
-dune_opening,NO 70m-90m,0.25,sd0.03,0.043,0.0995,0.0565,15,19.7
-dune_opening,NO 70m-90m,0.25,sd0.04,0.043,0.1115,0.0685,18,28.67
-dune_opening,NO 70m-90m,0.25,sd0.06,0.043,0.1324,0.0894,23,47.82
-dune_opening,NO 70m-90m,0.5,step-1 sd,0.043,0.1427,0.0997,26,60.26
-dune_opening,NO 70m-90m,0.5,sd0.03,0.043,0.1519,0.1089,28,70.94
-dune_opening,NO 70m-90m,0.5,sd0.04,0.043,0.176,0.133,35,108.25
-dune_opening,NO 70m-90m,0.5,sd0.06,0.043,0.2178,0.1748,46,187.01
+avengers_opening,YES 400m+,0.25,step-1 sd,0.028,0.077,0.049,13,22.77
+avengers_opening,YES 400m+,0.25,sd0.03,0.028,0.0815,0.0535,14,26.75
+avengers_opening,YES 400m+,0.25,sd0.04,0.028,0.0928,0.0648,17,39.36
+avengers_opening,YES 400m+,0.25,sd0.06,0.028,0.1058,0.0778,20,55.58
+avengers_opening,YES 400m+,0.5,step-1 sd,0.028,0.1289,0.1009,26,93.69
+avengers_opening,YES 400m+,0.5,sd0.03,0.028,0.1378,0.1098,28,109.78
+avengers_opening,YES 400m+,0.5,sd0.04,0.028,0.1605,0.1325,34,160.85
+avengers_opening,YES 400m+,0.5,sd0.06,0.028,0.1864,0.1584,41,231.99
+dune_opening,NO 70m-90m,0.25,step-1 sd,0.043,0.0729,0.0299,8,5.55
+dune_opening,NO 70m-90m,0.25,sd0.03,0.043,0.0779,0.0349,9,7.3
+dune_opening,NO 70m-90m,0.25,sd0.04,0.043,0.0948,0.0518,14,16.85
+dune_opening,NO 70m-90m,0.25,sd0.06,0.043,0.1249,0.0819,21,40.02
+dune_opening,NO 70m-90m,0.5,step-1 sd,0.043,0.096,0.053,14,17.26
+dune_opening,NO 70m-90m,0.5,sd0.03,0.043,0.1061,0.0631,16,23.47
+dune_opening,NO 70m-90m,0.5,sd0.04,0.043,0.1398,0.0968,25,56.3
+dune_opening,NO 70m-90m,0.5,sd0.06,0.043,0.2002,0.1572,41,149.9
