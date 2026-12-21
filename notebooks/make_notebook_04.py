@@ -30,7 +30,7 @@ been used**:
 | Method | Used for | Forecast moment | Validation set |
 |---|---|---|---|
 | Pre-release model (Ridge, opening + drop) | Bet 1 (Godzilla), early cross-checks | Friday 00:00 UTC (Thu 7pm ET) | 2026 events, trained before 2026 |
-| Friday multiplier (25% model weight for openings, 50% for later weekends, rest market) | Bets 2 and 3 (Zero A.D., Hunger Games) | Saturday 00:00 UTC (Fri 7pm ET) | 115 events, 2024-2026, rolling |
+| Friday multiplier (50% model, 50% market) | Bets 2 and 3 (Zero A.D., Hunger Games) | Saturday 00:00 UTC (Fri 7pm ET) | 115 events, 2024-2026, rolling |
 | Deadline blend (25% Deadline projection, 75% market) | Bets 4 and 5 (Avengers, Dune) | Saturday 7pm ET | 51 films with a Deadline projection and a Polymarket ladder |
 
 Brier score = mean of (probability - outcome)^2 over bracket contracts; lower is better.
@@ -69,8 +69,9 @@ he = pd.read_csv(DATA / 'honest_eval_scores.csv')
 vf = pd.read_csv(DEC11 / 'val_scores.csv')
 dv = pd.read_csv(DEC18B / 'dvm_scores.csv')
 
-# The blend stated in the Dec 11 bet email: 25% model for openings, 50% for later weekends.
-# validate_friday.py only scored 50/50, so the stated blend is scored here on the same contracts.
+# Bets 2 and 3 used 50% model + 50% market (p_avg, scored in validate_friday.py): Zero A.D. YES
+# 10-12m = 0.5 x 0.354 + 0.5 x 0.131 = 0.243, sent as 0.24. The Dec 11 email text and bets_dec11.py
+# give 25% as the openings weight (0.187), so that weight is scored here too, for comparison.
 vc = pd.read_csv(DEC11 / 'val_contracts.csv')
 vc['w'] = np.where(vc.kind == 'opening', 0.25, 0.50)
 vc['p_used'] = vc.w * vc.p_model + (1 - vc.w) * vc.p_market
@@ -85,8 +86,8 @@ def used_scores(seed=0):
                     'market': ((g.p_market - g.outcome) ** 2).mean(),
                     'model': ((g.p_model - g.outcome) ** 2).mean(),
                     'blend_50_50': ((g.p_avg - g.outcome) ** 2).mean(),
-                    'blend_used': ((g.p_used - g.outcome) ** 2).mean(),
-                    'diff': ((g.p_used - g.outcome) ** 2).mean() - ((g.p_market - g.outcome) ** 2).mean(),
+                    'blend_25_openings': ((g.p_used - g.outcome) ** 2).mean(),
+                    'diff_25': ((g.p_used - g.outcome) ** 2).mean() - ((g.p_market - g.outcome) ** 2).mean(),
                     'ci_low': lo, 'ci_high': hi})
     return pd.DataFrame(out)
 us = used_scores(); us.to_csv(DEC11 / 'val_blend_used.csv', index=False); display(us.round(4))
@@ -98,37 +99,38 @@ def pick(df, setname, names):
 panels = [
     ('Pre-release model, openings\\n2026 test, Fri 00:00 UTC',
      pick(he, 'opening', [('market_fair_norm', 'market', ORANGE), ('opening_model', 'our model', BLUE),
-                          ('equal_odds', 'equal odds', GRAY), ('climatology_opening', 'climatology', GRAY)]),
+                          ('equal_odds', 'equal odds', GRAY), ('climatology_opening', 'historical\\naverage', GRAY)]),
      he[he.set == 'opening'].contracts.iloc[0], he[he.set == 'opening'].events.iloc[0]),
     ('Pre-release model, later weekends\\n2026 test, Fri 00:00 UTC',
      pick(he, 'later weekends', [('market_fair_norm', 'market', ORANGE), ('drop_model', 'our model', BLUE),
-                                 ('equal_odds', 'equal odds', GRAY), ('climatology_drop', 'climatology', GRAY)]),
+                                 ('equal_odds', 'equal odds', GRAY), ('climatology_drop', 'historical\\naverage', GRAY)]),
      he[he.set == 'later weekends'].contracts.iloc[0], he[he.set == 'later weekends'].events.iloc[0]),
     ('Friday multiplier\\n2024-26, Fri 7pm ET',
      pick(vf, 'all', [('p_market', 'market', ORANGE), ('p_model', 'our model', BLUE),
-                      ]) + [('blend in\\nemails', float(us.loc[us.set == 'all', 'blend_used'].iloc[0]), AQUA)],
+                      ]) + [('blend we\\nused', float(us.loc[us.set == 'all', 'blend_50_50'].iloc[0]), AQUA)],
      int(vf[(vf.set == 'all') & (vf.forecaster == 'p_market')].contracts.iloc[0]),
      int(vf[(vf.set == 'all') & (vf.forecaster == 'p_market')].events.iloc[0])),
     ('Deadline projection\\n2023-26, Sat 7pm ET',
      [('market', float(dv.loc[dv.w_deadline == 0, 'brier_per_bracket'].iloc[0]), ORANGE),
       ('Deadline alone', float(dv.loc[dv.w_deadline == 1, 'brier_per_bracket'].iloc[0]), BLUE),
-      ('blend in\\nemails*', float(dv.loc[dv.w_deadline == 0.25, 'brier_per_bracket'].iloc[0]), AQUA)],
+      ('blend we\\nused*', float(dv.loc[dv.w_deadline == 0.25, 'brier_per_bracket'].iloc[0]), AQUA)],
      len(pd.read_csv(DEC18B / 'dvm_contracts.csv')), pd.read_csv(DEC18B / 'dvm_contracts.csv').film.nunique()),
 ]
-fig, axes = plt.subplots(1, 4, figsize=(15, 3.8), sharex=True)
-for ax, (title, rows, n_c, n_e) in zip(axes, panels):
+fig, axes = plt.subplots(2, 2, figsize=(10, 7.2), sharex=True)
+for ax, (title, rows, n_c, n_e) in zip(axes.flat, panels):
+    ax.tick_params(labelbottom=True)
     labs, vals, cols = zip(*rows)
     ax.barh(range(len(vals)), vals, color=cols, height=0.6)
     ax.set_yticks(range(len(vals)), labs); ax.invert_yaxis()
     for i, v in enumerate(vals):
-        ax.text(v, i, f' {v:.3f}', va='center', fontsize=9, color=INK2)
-    ax.set_title(title, fontsize=10)
-    ax.set_xlabel(f'Brier score ({n_c} contracts, {n_e} events)', fontsize=8)
-axes[0].set_xlim(0, 0.23)
+        ax.text(v, i, f' {v:.3f}', va='center', fontsize=11, color=INK2)
+    ax.set_title(title, fontsize=12)
+    ax.set_xlabel(f'Brier score ({n_c} contracts, {n_e} events)', fontsize=10)
+axes[0, 0].set_xlim(0, 0.23)
 fig.suptitle('The market beats every method on its own; blends with the market are about equal to it',
              x=0.01, ha='left', fontsize=12, fontweight='bold')
-fig.text(0.01, -0.03, 'Friday multiplier blend: 25% model for openings, 50% for later weekends. '
-         '*25% Deadline, 75% market; the preview and franchise inputs could not be backtested.', fontsize=8, color=INK2)
+fig.text(0.01, -0.04, 'Friday multiplier blend: 50% model, 50% market. '
+         '\\n*25% Deadline, 75% market; the preview and franchise inputs could not be backtested.', fontsize=10, color=INK2)
 fig.tight_layout(); save(fig, 'fig5_1_brier_all_methods.png'); plt.show()
 """)
 
@@ -151,7 +153,7 @@ for s in ['all', 'opening', 'later']:
 for r in us[us.set != 'all'].itertuples():
     w = 25 if r.set == 'opening' else 50
     if w == 25:   # the 50% later-weekend blend is already the 50/50 row above
-        rows.append((f'Friday multiplier: {w}% blend we used minus market, {r.set}', r.diff, r.ci_low, r.ci_high))
+        rows.append((f'Friday multiplier: {w}% blend minus market, {r.set}', r.diff_25, r.ci_low, r.ci_high))
 for w in [0.25, 0.5, 1.0]:
     r = dv[dv.w_deadline == w].iloc[0]
     lo, hi = [float(x) for x in re.findall(r'[-+]\\d+\\.\\d+', r.vs_market_ci95)]
@@ -186,32 +188,40 @@ def calib(df, col):
         f=(col, 'mean'), w=('outcome', 'mean'), n=('outcome', 'size')).reset_index()
 
 dc = pd.read_csv(DEC18B / 'dvm_contracts.csv')
-fig, axes = plt.subplots(1, 3, figsize=(15, 4.8), sharey=True)
+fig, grid = plt.subplots(2, 2, figsize=(10, 9.4))
+axes = [grid[0, 0], grid[0, 1], grid[1, 0]]
 ax = axes[0]
 for f, c, lab in [('market (fair time, normalized)', ORANGE, 'market'), ('opening_model', BLUE, 'our model alone')]:
     d = cal[(cal.set == 'opening') & (cal.forecaster == f)]
     ax.plot(d.avg_forecast, d.share_won, marker='o', lw=2, color=c, label=lab)
 ax.set_title(f'Pre-release model, openings\\n2026 test, {int(d.contracts.sum())} contracts')
 for ax, df, series, title in [
-    (axes[1], vc, [('p_market', ORANGE, 'market'), ('p_model', BLUE, 'our model alone'), ('p_used', AQUA, 'blend in our emails')],
+    (axes[1], vc, [('p_market', ORANGE, 'market'), ('p_model', BLUE, 'our model alone'), ('p_avg', AQUA, '50/50 blend (used)')],
      f'Friday multiplier (bets 2-3)\\n2024-26, {len(vc)} contracts'),
-    (axes[2], dc, [('w0.0', ORANGE, 'market'), ('w1.0', BLUE, 'Deadline alone'), ('w0.25', AQUA, '25% Deadline blend (emails)')],
+    (axes[2], dc, [('w0.0', ORANGE, 'market'), ('w1.0', BLUE, 'Deadline alone'), ('w0.25', AQUA, '25% Deadline blend (used)')],
      f'Deadline blend (bets 4-5)\\n2023-26, {len(dc)} contracts')]:
     for col, c, lab in series:
         d = calib(df, col)
         ax.plot(d.f, d.w, marker='o', lw=2, color=c, label=lab)
     ax.set_title(title)
 for ax in axes:
-    ax.plot([0, 1], [0, 1], color=GRAY, ls='--', lw=1.2, label='perfect calibration')
-    ax.set_xlabel('average forecast probability in bin'); ax.legend(frameon=False, fontsize=8, loc='upper left')
+    ax.plot([0, 1], [0, 1], color=GRAY, ls='--', lw=1.2)
+    ax.set_xlabel('average forecast probability in bin'); ax.set_ylabel('share of brackets that won')
     ax.set_xlim(0, 1); ax.set_ylim(0, 1.02)
-axes[0].set_ylabel('share of brackets that won')
-fig.suptitle('Our models alone are overconfident between 50% and 85%; the market blends are not',
+# fourth cell: one shared legend
+from matplotlib.lines import Line2D
+key = grid[1, 1]; key.axis('off')
+key.legend(handles=[Line2D([], [], color=c, marker='o', lw=2, label=l) for c, l in [
+    (ORANGE, 'market'), (BLUE, 'our model alone\\n(Deadline alone in the third chart)'),
+    (AQUA, 'blend we used\\n(Friday: 50% model, 50% market;\\nDeadline: 25% Deadline, 75% market)')]]
+    + [Line2D([], [], color=GRAY, ls='--', lw=1.2, label='perfect calibration')],
+    loc='center left', frameon=False, fontsize=11, labelspacing=1.2)
+fig.suptitle('Our models alone are overconfident between 50% and 85%; blending with the market mostly fixes this',
              x=0.01, ha='left', fontsize=12, fontweight='bold')
 fig.text(0.01, -0.02, 'Bins above 50% are small: 6 to 37 contracts each in the Friday and Deadline panels.',
-         fontsize=8, color=INK2)
+         fontsize=10, color=INK2)
 fig.tight_layout(); save(fig, 'fig5_3_calibration.png'); plt.show()
-for col in ['p_used']: display(calib(vc, col).round(3))
+for col in ['p_avg', 'p_used']: display(calib(vc, col).round(3))
 for col in ['w0.0', 'w0.25', 'w1.0']: display(calib(dc, col).round(3))
 display(calib(vc, 'p_model').round(3)); display(calib(vc, 'p_market').round(3))
 """)
@@ -265,7 +275,7 @@ code("""
 d = dv.copy()
 ci = d.vs_market_ci95.str.findall(r'[-+]\\d+\\.\\d+').apply(lambda x: [float(v) for v in x])
 m0 = float(d.loc[d.w_deadline == 0, 'brier_per_bracket'].iloc[0])
-d['diff'] = d.brier_per_bracket - m0
+d['diff_25'] = d.brier_per_bracket - m0
 d['lo'] = [c[0] for c in ci]; d['hi'] = [c[1] for c in ci]
 display(d[['w_deadline', 'label', 'brier_per_bracket', 'lo', 'hi']].round(4))
 
