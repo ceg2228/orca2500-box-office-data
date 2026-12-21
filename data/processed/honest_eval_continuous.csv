@@ -1,0 +1,2 @@
+films,bias_log10,rmse_log10,inside_50pct_interval,inside_80pct_interval,inside_95pct_interval
+150,0.031732968348580165,0.25726249711893295,0.5,0.8133333333333334,0.9666666666666667

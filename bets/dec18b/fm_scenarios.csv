@@ -1,0 +1,15 @@
+film,scenario,median,p10,p90,note
+avengers,c_branch,376.48,,,above; live market median 370.48; bias +0.0075; sd 0.0270
+avengers,a,391.01,344.3,446.02,
+avengers,b,386.28,346.04,432.4,
+avengers,c,376.5,347.57,407.74,
+avengers,c_sd0.03,376.51,344.52,411.35,
+avengers,c_sd0.04,376.52,334.49,423.67,
+avengers,c_sd0.06,376.54,315.28,449.45,
+dune,c_branch,82.39,,,below; live market median 80.33; bias -0.0006; sd 0.0268
+dune,a,80.16,71.28,90.64,
+dune,b,89.79,79.4,101.91,
+dune,c,82.39,76.15,89.17,
+dune,c_sd0.03,82.4,75.44,90.01,
+dune,c_sd0.04,82.4,73.26,92.71,
+dune,c_sd0.06,82.41,69.09,98.34,

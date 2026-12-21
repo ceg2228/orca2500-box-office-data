@@ -1,0 +1,128 @@
+film,group,title,date,distributor,legendary,theaters,w1_fri,w1,w1_x
+avengers,wide $60M+ Fri,Furious 7,2015-04-03,Universal Pictures,False,4004.0,67407340.0,147187040.0,2.1835461835461834
+avengers,wide $60M+ Fri,Barbie,2023-07-21,Warner Bros.,False,4243.0,70503178.0,162022044.0,2.2980814283293727
+avengers,wide $60M+ Fri,Suicide Squad,2016-08-05,Warner Bros.,False,4255.0,64893248.0,133682248.0,2.060033241054601
+avengers,wide $60M+ Fri,Incredibles 2,2018-06-15,Walt Disney Studios Motion Pictures,False,4410.0,71260321.0,182687905.0,2.5636694086741483
+avengers,wide $60M+ Fri,Beauty and the Beast,2017-03-17,Walt Disney Studios Motion Pictures,False,4210.0,63777443.0,174750616.0,2.740006619581785
+avengers,wide $60M+ Fri,Batman v Superman: Dawn of Justice,2016-03-25,Warner Bros.,False,4242.0,81558505.0,166007347.0,2.0354388178155056
+avengers,wide $60M+ Fri,Spider-Man: Brand New Day,2026-07-31,Sony Pictures Releasing,False,4487.0,169843039.0,360091572.0,2.1201432459060037
+avengers,wide $60M+ Fri,Jurassic World,2015-06-12,Universal Pictures,True,4274.0,81953950.0,208806270.0,2.5478487614080834
+avengers,wide $60M+ Fri,Rogue One: A Star Wars Story,2016-12-16,Walt Disney Studios Motion Pictures,False,4157.0,71094394.0,155081681.0,2.1813489401147437
+avengers,wide $60M+ Fri,Star Wars: Episode VII - The Force Awakens,2015-12-18,Walt Disney Studios Motion Pictures,False,4134.0,119119282.0,247966675.0,2.0816669714312077
+avengers,wide $60M+ Fri,Star Wars: Episode VIII - The Last Jedi,2017-12-15,Walt Disney Studios Motion Pictures,False,4232.0,104684491.0,220009584.0,2.1016444928790836
+avengers,wide $60M+ Fri,Black Panther,2018-02-16,Walt Disney Studios Motion Pictures,False,4020.0,75941146.0,202003951.0,2.660006618809782
+avengers,wide $60M+ Fri,Captain Marvel,2019-03-08,Walt Disney Studios Motion Pictures,False,4310.0,61715051.0,153433423.0,2.4861588950157394
+avengers,wide $60M+ Fri,Avengers: Infinity War,2018-04-27,Walt Disney Studios Motion Pictures,False,4474.0,106334939.0,257698183.0,2.42345728904777
+avengers,wide $60M+ Fri,Avengers: Endgame,2019-04-26,Walt Disney Studios Motion Pictures,False,4662.0,157461641.0,357115007.0,2.2679492270755643
+avengers,wide $60M+ Fri,Captain America: Civil War,2016-05-06,Walt Disney Studios Motion Pictures,False,4226.0,75502161.0,179139142.0,2.372635956737715
+avengers,wide $60M+ Fri,Star Wars: Episode IX - The Rise of Skywalker,2019-12-20,Walt Disney Studios Motion Pictures,False,4406.0,89615288.0,177383864.0,1.9793928910879581
+avengers,wide $60M+ Fri,The Lion King,2019-07-19,Walt Disney Studios Motion Pictures,False,4725.0,77930758.0,191770759.0,2.460783956445028
+avengers,wide $60M+ Fri,Toy Story 5,2026-06-19,Walt Disney Studios Motion Pictures,False,4425.0,71109759.0,159677837.0,2.2455122791233197
+avengers,wide $60M+ Fri,Thor: Love and Thunder,2022-07-08,Walt Disney Studios Motion Pictures,False,4375.0,69554073.0,144165107.0,2.072705461835427
+avengers,wide $60M+ Fri,Black Panther: Wakanda Forever,2022-11-11,Walt Disney Studios Motion Pictures,False,4396.0,84285721.0,181339761.0,2.151488518440745
+avengers,wide $60M+ Fri,Inside Out 2,2024-06-14,Walt Disney Studios Motion Pictures,False,4440.0,63558115.0,154201673.0,2.4261523961181037
+avengers,wide $60M+ Fri,Doctor Strange in the Multiverse of Madness,2022-05-06,Walt Disney Studios Motion Pictures,False,4534.0,90720784.0,187420998.0,2.0659102549201958
+avengers,wide $60M+ Fri,Deadpool & Wolverine,2024-07-26,Walt Disney Studios Motion Pictures,False,4210.0,96189710.0,211435291.0,2.198107167596201
+avengers,wide $60M+ Fri,Avengers: Age of Ultron,2015-05-01,Walt Disney Studios Motion Pictures,False,4276.0,84424532.0,191271109.0,2.2655868438808757
+avengers,December $60M+ Fri,Rogue One: A Star Wars Story,2016-12-16,Walt Disney Studios Motion Pictures,False,4157.0,71094394.0,155081681.0,2.1813489401147437
+avengers,December $60M+ Fri,Star Wars: Episode VII - The Force Awakens,2015-12-18,Walt Disney Studios Motion Pictures,False,4134.0,119119282.0,247966675.0,2.0816669714312077
+avengers,December $60M+ Fri,Star Wars: Episode VIII - The Last Jedi,2017-12-15,Walt Disney Studios Motion Pictures,False,4232.0,104684491.0,220009584.0,2.1016444928790836
+avengers,December $60M+ Fri,Star Wars: Episode IX - The Rise of Skywalker,2019-12-20,Walt Disney Studios Motion Pictures,False,4406.0,89615288.0,177383864.0,1.9793928910879581
+dune,wide $25-60M Fri,It: Chapter Two,2019-09-06,Warner Bros.,False,4570.0,37043656.0,91062152.0,2.4582387872298566
+dune,wide $25-60M Fri,Justice League,2017-11-17,Warner Bros.,False,4051.0,38471202.0,93842239.0,2.439285338680086
+dune,wide $25-60M Fri,Wicked,2024-11-22,Universal Pictures,False,3888.0,46210430.0,112508890.0,2.4347077055980653
+dune,wide $25-60M Fri,Despicable Me 3,2017-06-30,Universal Pictures,False,4529.0,29005340.0,72434025.0,2.4972651587604213
+dune,wide $25-60M Fri,Michael,2026-04-24,Lionsgate,False,3955.0,39290344.0,97206874.0,2.4740652308872635
+dune,wide $25-60M Fri,Twisters,2024-07-19,Universal Pictures,False,4151.0,32139880.0,81251415.0,2.5280559541603767
+dune,wide $25-60M Fri,Halloween,2018-10-19,Universal Pictures,False,3928.0,33083030.0,76221545.0,2.3039469178004555
+dune,wide $25-60M Fri,Scream 7,2026-02-27,Paramount Pictures,False,3540.0,29351762.0,63615172.0,2.1673374157231176
+dune,wide $25-60M Fri,Spectre,2015-11-06,Sony Pictures Releasing,False,3929.0,27434579.0,70403148.0,2.566219368629641
+dune,wide $25-60M Fri,Sonic the Hedgehog 2,2022-04-08,Paramount Pictures,False,4234.0,26381096.0,72105176.0,2.7332138134063877
+dune,wide $25-60M Fri,X-Men: Apocalypse,2016-05-27,20th Century Fox,False,4150.0,26302191.0,65769562.0,2.50053548770899
+dune,wide $25-60M Fri,Fantastic Beasts: The Crimes of Grindelwald,2018-11-16,Warner Bros.,False,4163.0,25473261.0,62163104.0,2.4403276832126046
+dune,wide $25-60M Fri,Superman,2025-07-11,Warner Bros.,False,4135.0,56109755.0,125021735.0,2.228163979685885
+dune,wide $25-60M Fri,Jurassic World: Fallen Kingdom,2018-06-22,Universal Pictures,False,4475.0,58566870.0,148024610.0,2.5274461483087625
+dune,wide $25-60M Fri,Transformers: Rise of the Beasts,2023-06-09,Paramount Pictures,False,3678.0,25649418.0,61045464.0,2.379994119164809
+dune,wide $25-60M Fri,John Wick: Chapter 4,2023-03-24,Lionsgate,False,3855.0,29426384.0,73817950.0,2.5085634035089055
+dune,wide $25-60M Fri,The Odyssey,2026-07-17,Universal Pictures,False,3919.0,50977435.0,123502900.0,2.4226974150425575
+dune,wide $25-60M Fri,Us,2019-03-22,Universal Pictures,False,3741.0,28923540.0,71117625.0,2.458814688658442
+dune,wide $25-60M Fri,Minions: The Rise of Gru,2022-07-01,Universal Pictures,False,4391.0,48234190.0,107010140.0,2.2185536856740002
+dune,wide $25-60M Fri,The Fate of the Furious,2017-04-14,Universal Pictures,False,4310.0,45695015.0,98786705.0,2.1618705016291164
+dune,wide $25-60M Fri,The Little Mermaid,2023-05-26,Walt Disney Studios Motion Pictures,False,4320.0,38149001.0,95578040.0,2.5053877557632505
+dune,wide $25-60M Fri,How to Train Your Dragon,2025-06-13,Universal Pictures,False,4356.0,35349740.0,84633315.0,2.3941707916380714
+dune,wide $25-60M Fri,Solo: A Star Wars Story,2018-05-25,Walt Disney Studios Motion Pictures,False,4381.0,35375125.0,84420489.0,2.386436486090155
+dune,wide $25-60M Fri,Project Hail Mary,2026-03-20,Amazon MGM Studios,False,4007.0,33118027.0,80506007.0,2.430881737006857
+dune,wide $25-60M Fri,The Secret Life of Pets,2016-07-08,Universal Pictures,False,4370.0,38542760.0,104352905.0,2.7074580284338743
+dune,wide $25-60M Fri,Ant-Man and the Wasp,2018-07-06,Walt Disney Studios Motion Pictures,False,4206.0,33725082.0,75812205.0,2.247947239980024
+dune,wide $25-60M Fri,Fast X,2023-05-19,Universal Pictures,False,4046.0,28015320.0,67017410.0,2.392170069804664
+dune,wide $25-60M Fri,Minions,2015-07-10,Universal Pictures,False,4301.0,46042205.0,115718405.0,2.51331153666511
+dune,wide $25-60M Fri,Frozen II,2019-11-22,Walt Disney Studios Motion Pictures,False,4440.0,42205262.0,130263358.0,3.086424579001547
+dune,wide $25-60M Fri,The Fantastic Four: First Steps,2025-07-25,Walt Disney Studios Motion Pictures,False,4125.0,57265566.0,117644828.0,2.0543729193211853
+dune,wide $25-60M Fri,The Jungle Book,2016-04-15,Walt Disney Studios Motion Pictures,False,4028.0,32013316.0,103261464.0,3.2255785061441307
+dune,wide $25-60M Fri,Deadpool 2,2018-05-18,20th Century Fox,False,4349.0,53034421.0,125507153.0,2.366522545800962
+dune,wide $25-60M Fri,Five Nights at Freddy's 2,2025-12-05,Universal Pictures,False,3412.0,29957030.0,64007430.0,2.136641382673783
+dune,wide $25-60M Fri,The Hunger Games: Sunrise on the Reaping,2026-11-20,Lionsgate,False,4018.0,55642039.0,119318775.0,2.144399758606977
+dune,wide $25-60M Fri,Top Gun: Maverick,2022-05-27,Paramount Pictures,False,4735.0,52012661.0,126707459.0,2.4360887630802046
+dune,wide $25-60M Fri,F1: The Movie,2025-06-27,Warner Bros.,False,3661.0,25001059.0,57001667.0,2.279970100466544
+dune,wide $25-60M Fri,Joker,2019-10-04,Warner Bros.,False,4374.0,39350693.0,96202337.0,2.4447431459466293
+dune,wide $25-60M Fri,Deadpool,2016-02-12,20th Century Fox,False,3558.0,47335592.0,132434639.0,2.7977814030507955
+dune,wide $25-60M Fri,Captain America: Brave New World,2025-02-14,Walt Disney Studios Motion Pictures,False,4105.0,40912377.0,88842603.0,2.171533641274375
+dune,wide $25-60M Fri,Thunderbolts*,2025-05-02,Walt Disney Studios Motion Pictures,False,4330.0,31813091.0,74300608.0,2.335535644744486
+dune,wide $25-60M Fri,Black Adam,2022-10-21,Warner Bros.,False,4402.0,26688324.0,67004323.0,2.5106231099412613
+dune,wide $25-60M Fri,Venom,2018-10-05,Sony Pictures Releasing,False,4250.0,32503530.0,80255756.0,2.469139690365939
+dune,wide $25-60M Fri,Spider-Man: Across the Spider-Verse,2023-06-02,Columbia Pictures,False,4313.0,51808109.0,120663589.0,2.3290483155831843
+dune,wide $25-60M Fri,Thor: Ragnarok,2017-11-03,Walt Disney Studios Motion Pictures,False,4080.0,46470936.0,122744989.0,2.6413280980611193
+dune,wide $25-60M Fri,Guardians of the Galaxy: Vol. 2,2017-05-05,Walt Disney Studios Motion Pictures,False,4347.0,56078520.0,146510104.0,2.61258863465013
+dune,wide $25-60M Fri,Guardians of the Galaxy Vol. 3,2023-05-05,Walt Disney Studios Motion Pictures,False,4450.0,48103839.0,118414021.0,2.461633488337594
+dune,wide $25-60M Fri,Doctor Strange,2016-11-04,Walt Disney Studios Motion Pictures,False,3882.0,32585335.0,85058311.0,2.610324890015708
+dune,wide $25-60M Fri,Lilo & Stitch,2025-05-23,Walt Disney Studios Motion Pictures,False,4410.0,55942802.0,146016175.0,2.610097631505837
+dune,wide $25-60M Fri,Aquaman,2018-12-21,Warner Bros.,False,4125.0,27733155.0,67873522.0,2.447378309463889
+dune,wide $25-60M Fri,Ant-Man and the Wasp: Quantumania,2023-02-17,Walt Disney Studios Motion Pictures,False,4345.0,46431851.0,106109650.0,2.285277190435505
+dune,wide $25-60M Fri,Logan,2017-03-03,20th Century Fox,False,4071.0,33005352.0,88411916.0,2.6787145309039575
+dune,wide $25-60M Fri,Aladdin,2019-05-24,Walt Disney Studios Motion Pictures,False,4476.0,31358935.0,91500929.0,2.9178583073691757
+dune,wide $25-60M Fri,Star Wars: The Mandalorian and Grogu,2026-05-22,Walt Disney Studios Motion Pictures,False,4300.0,33790325.0,81670433.0,2.4169768417439017
+dune,wide $25-60M Fri,Godzilla X Kong: The New Empire,2024-03-29,Warner Bros.,True,3861.0,36807592.0,80006561.0,2.1736428995409427
+dune,wide $25-60M Fri,Beetlejuice Beetlejuice,2024-09-06,Warner Bros.,False,4575.0,41815736.0,111003345.0,2.6545830737022063
+dune,wide $25-60M Fri,Avatar: The Way of Water,2022-12-16,20th Century Studios,False,4202.0,53200270.0,134100226.0,2.5206681469849683
+dune,wide $25-60M Fri,Avatar: Fire and Ash,2025-12-19,20th Century Studios,False,3800.0,36486725.0,89160860.0,2.44365204057092
+dune,wide $25-60M Fri,It,2017-09-08,Warner Bros.,False,4103.0,50425786.0,123403419.0,2.447228467593941
+dune,wide $25-60M Fri,The Devil Wears Prada 2,2026-05-01,Walt Disney Studios Motion Pictures,False,4150.0,32900084.0,76747075.0,2.3327318860340904
+dune,wide $25-60M Fri,Fantastic Beasts and Where to Find Them,2016-11-18,Warner Bros.,False,4144.0,29661434.0,74403387.0,2.508421777584995
+dune,wide $25-60M Fri,Oppenheimer,2023-07-21,Universal Pictures,False,3610.0,33017635.0,82455420.0,2.4973145411535382
+dune,wide $25-60M Fri,Resident Evil,2026-09-18,Columbia Pictures,False,3684.0,26227502.0,60152878.0,2.293503895262309
+dune,wide $25-60M Fri,Finding Dory,2016-06-17,Walt Disney Studios Motion Pictures,False,4305.0,54746405.0,135060273.0,2.4670162908413804
+dune,wide $25-60M Fri,Toy Story 4,2019-06-21,Walt Disney Studios Motion Pictures,False,4575.0,47406956.0,120908065.0,2.5504287809577986
+dune,wide $25-60M Fri,Pitch Perfect 2,2015-05-15,Universal Pictures,False,3473.0,28009745.0,69216890.0,2.471171729696218
+dune,wide $25-60M Fri,Fifty Shades of Grey,2015-02-13,Universal Pictures,False,3646.0,30278840.0,85171450.0,2.8129033344738437
+dune,wide $25-60M Fri,Inside Out,2015-06-19,Walt Disney Studios Motion Pictures,False,3946.0,34266177.0,90440272.0,2.639345264573868
+dune,wide $25-60M Fri,The Hunger Games: Mockingjay - Part 2,2015-11-20,Lionsgate,False,4175.0,45579056.0,102665981.0,2.2524815125613835
+dune,wide $25-60M Fri,Jurassic World: Dominion,2022-06-10,Universal Pictures,False,4676.0,59591515.0,145075625.0,2.4345013715459323
+dune,wide $25-60M Fri,Taylor Swift: The Eras Tour,2023-10-13,AMC Theatres,False,3855.0,37674069.0,93224755.0,2.474507200164654
+dune,wide $25-60M Fri,The Hunger Games: Mockingjay - Part 1,2014-11-21,Lionsgate,False,4151.0,55139942.0,121897634.0,2.210695723981719
+dune,wide $25-60M Fri,Demon Slayer: Kimetsu No Yaiba Infinity Castle,2025-09-12,Sony Pictures Releasing,False,3315.0,32984325.0,70611098.0,2.1407470972954576
+dune,wide $25-60M Fri,Wonder Woman,2017-06-02,Warner Bros.,False,4165.0,38247254.0,103251471.0,2.6995786677914184
+dune,wide $25-60M Fri,The Batman,2022-03-04,Warner Bros.,False,4417.0,56608349.0,134008624.0,2.367294336741741
+dune,wide $25-60M Fri,Dune: Part Two,2024-03-01,Warner Bros.,True,4071.0,32211366.0,82505391.0,2.561375105917582
+dune,wide $25-60M Fri,A Minecraft Movie,2025-04-04,Warner Bros.,True,4263.0,57113324.0,162753003.0,2.8496503372838182
+dune,wide $25-60M Fri,Backrooms,2026-05-29,A24,False,3442.0,38412634.0,81402424.0,2.119157566752647
+dune,wide $25-60M Fri,Five Nights at Freddy's,2023-10-27,Universal Pictures,False,3675.0,39645580.0,80001720.0,2.017922805013825
+dune,wide $25-60M Fri,Spider-Man: Homecoming,2017-07-07,Sony Pictures Releasing,False,4348.0,50780982.0,117027503.0,2.3045537599095662
+dune,wide $25-60M Fri,Sonic the Hedgehog 3,2024-12-20,Paramount Pictures,False,3761.0,25449555.0,60102146.0,2.361618739502518
+dune,wide $25-60M Fri,The Conjuring: Last Rites,2025-09-05,Warner Bros.,False,3802.0,34652525.0,84006121.0,2.424242418121046
+dune,WB/Legendary $25-60M Fri,It: Chapter Two,2019-09-06,Warner Bros.,False,4570.0,37043656.0,91062152.0,2.4582387872298566
+dune,WB/Legendary $25-60M Fri,Justice League,2017-11-17,Warner Bros.,False,4051.0,38471202.0,93842239.0,2.439285338680086
+dune,WB/Legendary $25-60M Fri,Fantastic Beasts: The Crimes of Grindelwald,2018-11-16,Warner Bros.,False,4163.0,25473261.0,62163104.0,2.4403276832126046
+dune,WB/Legendary $25-60M Fri,Superman,2025-07-11,Warner Bros.,False,4135.0,56109755.0,125021735.0,2.228163979685885
+dune,WB/Legendary $25-60M Fri,F1: The Movie,2025-06-27,Warner Bros.,False,3661.0,25001059.0,57001667.0,2.279970100466544
+dune,WB/Legendary $25-60M Fri,Joker,2019-10-04,Warner Bros.,False,4374.0,39350693.0,96202337.0,2.4447431459466293
+dune,WB/Legendary $25-60M Fri,Black Adam,2022-10-21,Warner Bros.,False,4402.0,26688324.0,67004323.0,2.5106231099412613
+dune,WB/Legendary $25-60M Fri,Aquaman,2018-12-21,Warner Bros.,False,4125.0,27733155.0,67873522.0,2.447378309463889
+dune,WB/Legendary $25-60M Fri,Godzilla X Kong: The New Empire,2024-03-29,Warner Bros.,True,3861.0,36807592.0,80006561.0,2.1736428995409427
+dune,WB/Legendary $25-60M Fri,Beetlejuice Beetlejuice,2024-09-06,Warner Bros.,False,4575.0,41815736.0,111003345.0,2.6545830737022063
+dune,WB/Legendary $25-60M Fri,It,2017-09-08,Warner Bros.,False,4103.0,50425786.0,123403419.0,2.447228467593941
+dune,WB/Legendary $25-60M Fri,Fantastic Beasts and Where to Find Them,2016-11-18,Warner Bros.,False,4144.0,29661434.0,74403387.0,2.508421777584995
+dune,WB/Legendary $25-60M Fri,Wonder Woman,2017-06-02,Warner Bros.,False,4165.0,38247254.0,103251471.0,2.6995786677914184
+dune,WB/Legendary $25-60M Fri,The Batman,2022-03-04,Warner Bros.,False,4417.0,56608349.0,134008624.0,2.367294336741741
+dune,WB/Legendary $25-60M Fri,Dune: Part Two,2024-03-01,Warner Bros.,True,4071.0,32211366.0,82505391.0,2.561375105917582
+dune,WB/Legendary $25-60M Fri,A Minecraft Movie,2025-04-04,Warner Bros.,True,4263.0,57113324.0,162753003.0,2.8496503372838182
+dune,WB/Legendary $25-60M Fri,The Conjuring: Last Rites,2025-09-05,Warner Bros.,False,3802.0,34652525.0,84006121.0,2.424242418121046

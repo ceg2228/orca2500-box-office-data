@@ -1,0 +1,5 @@
+event,check,median_M,p10_M,p90_M
+zero_ad_opening,pre-release opening model,12.074395876452412,5.938676983983134,24.549413307794932
+zero_ad_opening,"Wikipedia views, Angel openings (n=23)",5.0483830564797305,1.8360371052685438,13.881076483595331
+zero_ad_opening,"Google Trends (chart 2, 4 comparables)",4.449582318808351,1.532,9.45
+hg_weekend_4,"weekend 3->4 drop, same-calendar films (n=8)",13.131178117257411,10.29207322313261,16.75346016384615

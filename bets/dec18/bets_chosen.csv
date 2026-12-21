@@ -1,0 +1,7 @@
+event,bracket,side,price,market_yes,model_yes,q,edge,return_per_$1,full_kelly,stake,expected_pnl,expected_brier,quoted_utc
+avengers_opening_tight,405m+,YES,0.005,0.002,0.383,0.193,0.188,37.517,0.189,47,1763.28,0.155,2026-12-19T2304Z
+combined_opening,500m-550m,YES,0.003,0.002,0.272,0.137,0.134,44.707,0.135,34,1520.05,0.118,2026-12-19T2304Z
+dune_opening,110m-130m,YES,0.002,0.002,0.168,0.085,0.083,41.313,0.083,21,867.57,0.077,2026-12-19T2304Z
+avengers_opening,400m+,YES,0.032,0.03,0.42,0.225,0.193,6.029,0.199,50,301.44,0.174,2026-12-19T2304Z
+avengers_opening_high,<400m,NO,0.036,0.966,0.58,0.227,0.191,5.309,0.198,50,265.43,0.176,2026-12-19T2304Z
+dune_opening_tight,95m+,YES,0.067,0.031,0.601,0.316,0.249,3.714,0.267,67,248.81,0.216,2026-12-19T2304Z
