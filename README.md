@@ -48,7 +48,9 @@ Dec 11 bet scripts). See `data/SOURCES.md` for what each table contains and wher
 │   ├── 01_exploratory_analysis.ipynb
 │   ├── 02_models_and_backtest.ipynb
 │   ├── 03_leakage_audit.ipynb
-│   └── make_notebook.py, make_notebook_02.py, make_notebook_03.py   # regenerate the notebooks
+│   ├── 04_validation_all_models.ipynb   # report section 5 figures
+│   ├── figures/                         # PNG copies of the section 5 figures
+│   └── make_notebook.py, make_notebook_02.py, make_notebook_03.py, make_notebook_04.py   # regenerate the notebooks
 ├── bets/
 │   └── dec11/                # Dec 11 bet inputs/outputs + README_DEC11.md (stages, assumptions, results)
 │       ├── pm_ladders_2026-12-12T0107Z.csv, pm_history_2026-12-12T0107Z.csv   # final live pull
@@ -93,8 +95,12 @@ python src/validate_friday.py      # needs only data/processed/
 python src/crosscheck_dec11.py
 python src/bets_dec11.py
 ```
-Notebooks: open them from `notebooks/` (they read `../data/processed/`). Regenerate with
+Notebooks: open them from `notebooks/` (they read `../data/processed/`). Regenerate the leakage audit with
 `python notebooks/make_notebook_03.py && jupyter nbconvert --execute --inplace notebooks/03_leakage_audit.ipynb`.
+
+Report section 5 figures (all three methods vs the market): run `python src/validate_friday.py` and
+`python src/deadline_vs_market.py`, then `python notebooks/make_notebook_04.py && jupyter nbconvert --to notebook --execute --inplace notebooks/04_validation_all_models.ipynb`.
+PNG copies are written to `notebooks/figures/`.
 
 Optional Kaggle / Hugging Face data you download yourself goes in `data/raw/kaggle/`
 (see `archive/old_docs/README_PIPELINE.md` for the links).
